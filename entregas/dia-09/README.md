@@ -25,6 +25,10 @@
 | `docker run --env-file .env -e PORT=3000 -p 3000:3000 mini-inventario` | Agente | ✅ Log "Mini Inventario escuchando en http://0.0.0.0:3000"; `GET /` 200; `/config.js` solo con la URL oficial y la llave publishable (ninguna variable `TEST_*`) |
 | `npx playwright test` contra el contenedor (`prueba2`) | Agente | ✅ **4 passed** (18.4 s) |
 | Captura | Agente | ✅ [`capturas/01-contenedor-local.png`](capturas/01-contenedor-local.png): sesión de `prueba2` servida por el contenedor. Salida de los comandos en [`evidencias/docker-local.txt`](evidencias/docker-local.txt) |
+| Servicio Render `mini-inventario` (Web Service, Docker, Free, Oregon, Auto-Deploy *On Commit*, rama `dia-09-render`) con `SUPABASE_URL` y `SUPABASE_KEY` publishable | **Jose, en el panel** (28/11/2026 00:47 UTC) | ✅ Primer despliegue `live` en unos 24,5 s con el commit `8de0d6f` |
+| Verificación con el MCP de Render: `list_services`, `list_deploys`, `list_logs` | Agente (solo lectura; JAFORA no se tocó) | ✅ Build `[1/6]`–`[6/6]`; log "escuchando en http://0.0.0.0:10000"; "Your service is live". Detalle en [`evidencias/render-despliegue.txt`](evidencias/render-despliegue.txt) |
+| URL pública **https://mini-inventario-j806.onrender.com** | Agente | ✅ `GET /` 200 (12,5 s; el servicio Free estaba dormido); `/config.js` solo con la URL y la llave publishable; `/.env` y `/server.js` → 404 |
+| Inicio de sesión en la URL pública y captura | Agente (Playwright con Edge, usuario de prueba `prueba2`) | ✅ [`capturas/02-render-publico.png`](capturas/02-render-publico.png): sesión iniciada; la tabla muestra solo las 2 filas de ese usuario, lo que prueba la conexión con Supabase Auth y la base de datos |
 
 ## Explicación del Dockerfile
 | Instrucción | Para qué |
@@ -44,6 +48,6 @@
 
 ## Pendiente
 1. ⏳ PR listo; se fusiona cuando exista el CI del Día 6 y pase (decisión de Jose).
-2. ⏳ Servicio Render `mini-inventario` (Web Service, Docker, Free, Auto-Deploy *On Commit*) creado por Jose en el panel, con `SUPABASE_URL` y `SUPABASE_KEY` publishable.
-3. ⏳ URL pública en *Authentication → URL Configuration* de Supabase; inicio de sesión en la URL pública y captura.
+2. ⏳ Jose agrega la URL pública en *Authentication → URL Configuration* de Supabase (*Redirect URLs*), para que los correos de confirmación puedan volver a Render.
+3. ⏳ Cuando el PR #20 se fusione, cambiar en el panel la rama del servicio de `dia-09-render` a `main`.
 4. ⏳ Falla con `RUN npm run no-existe` (PR aparte, autorizado), diagnóstico con el MCP, reparación y nueva verificación.
