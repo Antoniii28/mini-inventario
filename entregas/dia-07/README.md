@@ -5,6 +5,7 @@
 **Responsable:** Luis Ángel Osorio Galicia (`dosientos77-web`)
 **Rama:** `dia-07-skill`
 **Issue:** [#13](https://github.com/Antoniii28/mini-inventario/issues/13)
+**Pull Request:** [#26](https://github.com/Antoniii28/mini-inventario/pull/26)
 **Fecha:** 29 de noviembre de 2026
 
 ---

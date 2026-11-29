@@ -7,7 +7,7 @@
 | Actividad | Día 7 · Enséñale a tu agente cómo trabaja tu proyecto |
 | Responsable real (hace y sube la entrega) | Luis Angel Osorio Galicia (`dosientos77-web`) |
 | Issue | [#13](https://github.com/Antoniii28/mini-inventario/issues/13) |
-| Pull Request | PR de la rama `dia-07-skill` (ver el enlace en GitHub) |
+| Pull Request | [#26](https://github.com/Antoniii28/mini-inventario/pull/26) |
 | Bitácora | [`entregas/dia-07/README.md`](README.md) |
 | Subido a Google Drive | ☐ No. Lo marca el responsable **solo después** de subirlo |
 
