@@ -84,7 +84,13 @@ $ gh run view 46092373479 --log-failed
 
 ## 6. Causa de la falla explicada por Luis (con sus palabras)
 
-> ✍️ **Pendiente: lo escribe Luis.** La actividad exige que la causa se explique con las palabras del estudiante. El agente no redacta esta sección.
+Texto escrito por Luis el 29/11/2026, copiado sin cambios:
+
+> La prueba falló porque se modificó temporalmente el texto que Playwright esperaba encontrar. La aplicación mostraba «Mi inventario», pero la prueba buscaba «Mi almacén».
+>
+> GitHub Actions detectó que ambos textos no coincidían y marcó la ejecución como fallida. Después se corrigió la prueba, se volvieron a ejecutar las verificaciones y todas pasaron correctamente.
+>
+> Esto demuestra que GitHub Actions detecta errores automáticamente antes de integrar cambios al proyecto.
 
 ## 7. Error o mala decisión de la IA y cómo se detectó
 
@@ -135,8 +141,9 @@ La primera versión (commit `d9563b5`) creaba un archivo `.env` con los cuatro s
 
 ## 12. Pendientes
 
-- [ ] Sección 6: causa de la falla con las palabras de Luis.
-- [ ] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José).
-- [ ] Revisión de José y merge del PR #23 (la actividad lo pide al final).
+- [x] Sección 6: causa de la falla con las palabras de Luis (29/11).
+- [ ] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José). Al 29/11 sigue pendiente: `gh secret list` muestra `TEST_PASSWORD` sin cambios desde el 27/11 a las 07:15 UTC.
+- [x] Revisión de José y merge del PR #23: José lo aprobó y lo fusionó el 28/11/2026 a las 23:31 UTC (merge `b97bf66`).
+  - **Nota del equipo:** la actividad dice que el merge lo hace el estudiante después de la revisión. En este caso lo hizo José, el revisor y propietario del repositorio.
 - [ ] Subir la carpeta a Drive después del merge.
 - [ ] Opcional ("si terminas antes"): proteger `main` para exigir el check (requiere permisos de administrador: José).

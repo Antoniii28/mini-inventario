@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 6
 
-> **Estado: EN REVISIÓN.** Datos reales al 27/11/2026. Falta la causa con las palabras de Luis (README §6), la revisión y el merge de José, y la subida a Drive.
+> **Estado: LISTA.** Datos reales al 29/11/2026. PR #23 fusionado. Pendientes: rotar la contraseña de prueba (José) y subir la carpeta a Drive (Luis).
 
 | Campo | Valor |
 |---|---|
@@ -22,7 +22,7 @@ La bitácora debe incluir:
 
 ## Archivos para la carpeta de Drive `Pchifus_Dia_06`
 - [x] Este archivo (`Pchifus_Evidencia_Dia_06.md`) con el enlace al PR.
-- [ ] `README.md` (bitácora con la causa de la falla explicada por Luis). Falta la sección 6
+- [x] `README.md` (bitácora con la causa de la falla explicada por Luis en la sección 6)
 - [x] Captura del PR en verde: `capturas/01-verde.png` y `01-verde-run.png`
 - [x] Captura del mismo PR en rojo: `capturas/02-rojo.png` y `02-rojo-run.png`
 - [x] Captura del mismo PR en verde otra vez: `capturas/03-verde.png` y `03-verde-run.png`
@@ -32,10 +32,10 @@ La bitácora debe incluir:
 - [x] **Flujo de CI** (25 pts): `pull_request` hacia `main`, `ubuntu-latest`, Node 22, `npm ci`, Chromium, pruebas y artefacto.
 - [x] **Secretos** (15 pts): 4 secretos en GitHub, ninguno en el código. Incidente del artefacto corregido (README §7); falta cambiar la contraseña.
 - [x] **Rojo y verde** (20 pts): PR #23, ejecuciones 46092041998 ✅, 46092373479 ❌ y 46092826256 ✅.
-- [ ] **Diagnóstico** (20 pts): el agente usó `gh` (✅); **falta** la explicación con tus palabras (README §6).
+- [x] **Diagnóstico** (20 pts): el agente usó `gh`, y Luis explica la causa con sus palabras (README §6).
 - [x] **Bitácora** (20 pts): prompts, errores de la IA, comandos aprobados y rechazados, y comprobación.
 
 ## Verificación final
-- [ ] El PR está fusionado en `main` y el enlace funciona.
+- [x] El PR está fusionado en `main` y el enlace funciona (#23, merge `b97bf66`, por José).
 - [x] Ningún archivo o captura del repositorio muestra contraseñas, tokens, `.env` ni cadenas de conexión (el artefacto con la traza se borró).
 - [ ] Todo lo descrito ocurrió realmente y lo hizo el responsable indicado.
