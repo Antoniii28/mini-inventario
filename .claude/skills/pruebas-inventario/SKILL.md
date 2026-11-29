@@ -11,12 +11,13 @@ Sigue estas reglas cada vez que escribas o cambies una prueba de esta aplicació
 - Crea el archivo en `tests/<tema>.spec.mjs`. Playwright solo toma `**/*.spec.mjs` (`testMatch` en `playwright.config.mjs`); `tests/*.test.mjs` es de `node --test` y no debe mezclarse.
 - Importa solo `@playwright/test` y módulos de Node (`node:crypto`). No agregues dependencias.
 - `playwright.config.mjs` ya arranca la app con `webServer` y define `baseURL`: navega con `page.goto('/')`, nunca con una URL fija.
-- Ejecuta solo la prueba nueva: `npx playwright test tests/<tema>.spec.mjs`. Después comprueba que `npm test` siga en verde.
+- Ejecuta primero solo la prueba nueva: `npx playwright test tests/<tema>.spec.mjs`. Después corre la suite completa: `npx playwright test` (Playwright) **y** `npm test` (`node --test`, que no ejecuta Playwright). Las dos deben quedar en verde.
 
 ## 2. Credenciales desde el entorno
 - Lee `process.env.TEST_EMAIL` y `process.env.TEST_PASSWORD`. La configuración carga `.env` si existe; en CI llegan desde los secretos de GitHub.
 - Si faltan, usa `test.skip(!email || !password, 'Faltan TEST_EMAIL o TEST_PASSWORD')` o lanza un error claro. **Nunca** escribas valores en el código, en comentarios ni en la salida.
 - No abras, no imprimas y no copies el contenido de `.env`.
+- Las trazas (`trace`) y capturas de Playwright pueden grabar la contraseña y el correo de prueba. Nunca subas `test-results/` ni `playwright-report/` con trazas al repositorio, y en CI ejecuta con `--trace=off` (como hace `.github/workflows/ci.yml`).
 - Usa solo el usuario de `TEST_EMAIL`. No toques datos de otros usuarios de prueba.
 
 ## 3. SKU único por prueba
@@ -60,4 +61,5 @@ Sigue estas reglas cada vez que escribas o cambies una prueba de esta aplicació
 - [ ] El SKU es único y se borra en `finally`.
 - [ ] Hay un caso correcto y un caso de error.
 - [ ] Los selectores son por rol o etiqueta (o hay una justificación).
+- [ ] Corriste la prueba nueva, `npx playwright test` y `npm test`, o explicaste por qué no.
 - [ ] No hiciste commit sin que te lo pidan.
