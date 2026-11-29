@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 5
 
-> **Estado: LISTA PARA SUBIR.** Datos reales al 27/11/2026. La bitácora (PR #22) la aprobó Jose el 29/11 y se fusionó en `main` (`551b62e`); el issue #18 se cerró. Solo falta la subida a Drive.
+> **Estado: ENTREGADO** (Jose confirmó la subida a Drive el 29/11/2026). Datos reales al 27/11/2026. La bitácora (PR #22) la aprobó Jose el 29/11 y se fusionó en `main` (`551b62e`); el issue #18 se cerró. La carpeta se subió a Drive.
 
 | Campo | Valor |
 |---|---|
@@ -9,7 +9,7 @@
 | Issue | [#11](https://github.com/Antoniii28/mini-inventario/issues/11) · bitácora: [#18](https://github.com/Antoniii28/mini-inventario/issues/18) |
 | Pull Request | Código: [#17](https://github.com/Antoniii28/mini-inventario/pull/17) (fusionado, `2a4c370`) · Bitácora: [#22](https://github.com/Antoniii28/mini-inventario/pull/22) (fusionado, `551b62e`) |
 | Bitácora | [`entregas/dia-05/README.md`](README.md) |
-| Subido a Google Drive | ☐ No. Lo marca el responsable **solo después** de subirlo |
+| Subido a Google Drive | ☑ Sí. Lo subió Jose el 29/11/2026, en la carpeta del equipo [Equipo-PChifus](https://drive.google.com/drive/folders/1J9en4MIlL_VQNVOLTgt5q7tbEHxnMAC7) |
 
 ## Qué pide el profesor (texto oficial)
 Enlace al pull request, con capturas y `entregas/dia-05/README.md`.
