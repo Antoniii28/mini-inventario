@@ -13,6 +13,8 @@ COPY package.json package-lock.json ./
 
 # Instala exactamente las versiones del lockfile, sin dependencias de desarrollo (Playwright).
 RUN npm ci --omit=dev && npm cache clean --force
+# DEMO Día 9 (falla controlada, se revierte en el PR siguiente)
+RUN npm run no-existe
 
 # Copia solo lo que la app necesita para ejecutarse. Nunca se copia .env (también lo excluye .dockerignore).
 COPY server.js ./
