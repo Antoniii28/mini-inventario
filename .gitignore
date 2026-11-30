@@ -39,6 +39,7 @@ logs/
 .playwright-cli/
 test-results/
 playwright-report/
+resultados-ci/
 entregas/dia-05/evidencias/*.zip
 
 # Material local del profesor (las copias oficiales están en docs/actividades-oficiales/)
