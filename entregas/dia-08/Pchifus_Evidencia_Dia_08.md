@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 8
 
-> **Estado: LISTA PARA SUBIR.** PR #21 aprobado por Luis y fusionado el 29/11 (`6359754`). Todo lo marcado ocurrió y está verificado en `README.md`.
+> **Estado: ENTREGADO.** PR #21 aprobado por Luis y fusionado el 29/11 (`6359754`). Jose confirmó la subida a Drive el 30/11: [carpeta Día 8](https://drive.google.com/drive/folders/1Yp8HTDTuCS39GmT2XXyI5X6sedrNHK-K). Todo lo marcado ocurrió y está verificado en `README.md`.
 
 | Campo | Valor |
 |---|---|
@@ -9,7 +9,7 @@
 | Issue | [#14](https://github.com/Antoniii28/mini-inventario/issues/14) |
 | Pull Request | [#21](https://github.com/Antoniii28/mini-inventario/pull/21) |
 | Bitácora | [`entregas/dia-08/README.md`](README.md) |
-| Subido a Google Drive | ☐ No. Lo marca el responsable **solo después** de subirlo |
+| Subido a Google Drive | ☑ Sí (confirmado por Jose, 30/11): [carpeta Día 8](https://drive.google.com/drive/folders/1Yp8HTDTuCS39GmT2XXyI5X6sedrNHK-K) |
 
 ## Qué pide el profesor (texto oficial)
 Enlace al pull request, **sin `.env`**, con evidencia en `entregas/dia-08/README.md`.

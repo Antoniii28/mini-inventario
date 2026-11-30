@@ -49,9 +49,9 @@ Node.js 22 · Express · HTML, CSS y JavaScript sin framework · Supabase (Auth 
 | 5 | Luis | `dia-05-pruebas` | #11, #18 | #17, #22 | **Completado** (subido a Drive) |
 | 6 | Luis | `dia-06-ci` | #12 | #23, #29, #25 | **Completado** (subido a Drive) |
 | 7 | Luis | `dia-07-skill` | #13 | #26 | **Completado** (subido a Drive) |
-| 8 | Jose | `dia-08-mcp` | #14 | #21 | **Integrado**; falta subirlo a Drive |
-| 9 | Jose | `dia-09-render` | — | #20, #24, #30 (bitácora final: #31) | **Integrado y subido a Drive**; falta fusionar #31 |
-| 10 | Jose | `dia-10-incidente` | #27 | #28 (bitácora final: #31) | **Integrado y subido a Drive**; falta fusionar #31 |
+| 8 | Jose | `dia-08-mcp` | #14 | #21 | **Completado** (subido a Drive) |
+| 9 | Jose | `dia-09-render` | — | #20, #24, #30 (bitácora final: #31) | **Completado** (subido a Drive) |
+| 10 | Jose | `dia-10-incidente` | #27 | #28 (bitácora final: #31) | **Completado** (subido a Drive) |
 
 El estado detallado está en [`PLAN_TRABAJO_DIAS_04_A_08.md`](PLAN_TRABAJO_DIAS_04_A_08.md). Actualízalo en el PR de cada día.
 
@@ -75,8 +75,8 @@ Día 4 → Día 5 → Día 6 → Día 7 (el Día 5 puede empezar desde la rama d
 B3 Node ≥ 22.20 en la computadora de Luis · B4 secretos de Actions solo del propietario · B5 modalidad individual frente al trabajo repartido y el proyecto compartido · B6 política del lector `using (true)` en el proyecto compartido. Detalle en la sección 2 del plan.
 
 ## 9. Próximo paso de cada integrante
-- **Jose:** subir el Día 8 a Drive ([`HANDOFF_JOSE.md`](HANDOFF_JOSE.md)).
-- **Luis:** revisar el PR #19; el #31 ya tiene su aprobación y falta fusionarlo ([`HANDOFF_LUIS.md`](HANDOFF_LUIS.md)).
+- **Jose:** nada pendiente de las actividades; los 10 días están en `main` ([`HANDOFF_JOSE.md`](HANDOFF_JOSE.md)).
+- **Luis:** revisar y aprobar el PR #19, con la documentación de gestión ([`HANDOFF_LUIS.md`](HANDOFF_LUIS.md)).
 
 ## 10. Cómo trabaja un agente aquí
 1. `git fetch` y `git switch main` y `git pull --ff-only`. Crear o usar la rama del día.

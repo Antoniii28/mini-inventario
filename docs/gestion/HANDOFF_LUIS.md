@@ -31,7 +31,7 @@ Detalles e implicaciones por día: `docs/diseno.md` § "Proyecto Supabase oficia
 
 ## Ahora mismo
 - Revisar el PR [#19](https://github.com/Antoniii28/mini-inventario/pull/19), con esta tabla y los documentos de gestión.
-- El PR [#31](https://github.com/Antoniii28/mini-inventario/pull/31) ya tiene tu aprobación y solo falta fusionarlo.
+- El PR [#31](https://github.com/Antoniii28/mini-inventario/pull/31) ya se fusionó con tu aprobación (`f6eaac2`).
 
 ## Día 5 (referencia)
 | Tema | Detalle |
