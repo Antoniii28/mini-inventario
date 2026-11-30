@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 7
 
-> **Estado: EN REVISIÓN.** Datos reales al 29/11/2026. Faltan la ejecución de la prueba con skill (después de rotar la contraseña), la revisión y el merge de José, y la subida a Drive.
+> **Estado: EN REVISIÓN (PR #26).** Datos reales al 30/11/2026. La prueba con skill ya se ejecutó en verde (5/5 Playwright, 13/13 `node --test`). Faltan la revisión y el merge de José y la subida a Drive.
 
 | Campo | Valor |
 |---|---|
@@ -18,13 +18,14 @@ La bitácora debe incluir:
 - [x] Los prompts clave que usaste (README §2, §6 y §7).
 - [x] Un error o una mala decisión de la IA, y cómo lo detectaste (README §8).
 - [x] Un comando o herramienta que aprobaste o rechazaste, y por qué (README §9).
-- [x] Cómo comprobaste que funciona (README §10; Playwright no se ejecutó hasta rotar la contraseña).
+- [x] Cómo comprobaste que funciona (README §10: prueba con skill en verde, suite 5/5 y 0 residuos).
 
 ## Archivos para la carpeta de Drive `Pchifus_Dia_07`
-- [ ] Este archivo (`Pchifus_Evidencia_Dia_07.md`) con el enlace al PR.
+- [x] Este archivo (`Pchifus_Evidencia_Dia_07.md`) con el enlace al PR.
 - [x] `README.md` (bitácora con el código sin skill, el código con skill y la comparación)
 - [x] Salida del subagente `revisor-pr` con 8 hallazgos: `evidencias/revisor-pr-salida.md`
 - [x] Salida de `git status` sin cambios: `evidencias/revisor-pr-git-status.md`
+- [x] Ejecución de la prueba con skill y suite completa: `evidencias/prueba-con-skill-ejecucion.txt`
 
 ## Revisión contra la rúbrica oficial (antes de subir)
 - [x] **Skill** (25 pts): `.claude/skills/pruebas-inventario/SKILL.md`, con `name`, `description` y las 6 reglas; se activó sola en la sesión 2.

@@ -8,7 +8,7 @@
 **Pull Request:** [#26](https://github.com/Antoniii28/mini-inventario/pull/26)
 **Fecha:** 29 de noviembre de 2026
 
-> ⚠️ **Estado de la prueba con skill: PENDIENTE DE EJECUCIÓN.** Solo está validada estáticamente. Se ejecutará cuando José confirme la rotación de la contraseña de `pchifus.prueba2` (ver §11).
+> ✅ **Prueba con skill ejecutada el 29/11/2026 (hora de México), después de que José confirmó la rotación de la contraseña:** `tests/editar-producto.spec.mjs` **pasó en el primer intento y sin cambios en el código** (1 passed, 5.2 s). Suite completa: `npm test` 13/13 y `npx playwright test` 5/5; 0 productos de prueba residuales. Ver [`evidencias/prueba-con-skill-ejecucion.txt`](evidencias/prueba-con-skill-ejecucion.txt).
 
 ---
 
@@ -35,8 +35,8 @@
 | Modelo | `claude-opus-5-5` | `claude-opus-5-5` |
 | ¿Existía la skill? | No (`ls .claude/skills` sin `pruebas-inventario`) | Sí. **Primera acción: `Skill → pruebas-inventario`** |
 | Herramientas | Bash, Write (modo auto) | Read, Glob, Grep, Write, Edit, Skill; **sin Bash** y con `.env` bloqueado |
-| ¿Ejecutó la prueba? | Sí: `npx playwright test tests/editar-producto.spec.mjs` → **pasó (4.8 s)** | No: sin terminal; lo declara en su respuesta |
-| Archivo | Copiado a la bitácora y **descartado** de `tests/` | Guardado como evidencia y retirado de `tests/` (ver §6) |
+| ¿Ejecutó la prueba? | Sí: `npx playwright test tests/editar-producto.spec.mjs` → **pasó (4.8 s)** | En la sesión no (sin terminal; lo declaró). Después la ejecutó el agente principal sin cambios → **pasó (5.2 s)** |
+| Archivo | Copiado a la bitácora y **descartado** de `tests/` | Guardado como evidencia e **integrado sin cambios** en `tests/editar-producto.spec.mjs` (mismo SHA-256 `8b045011…`) |
 
 **Notas del equipo:**
 - La sesión 2 no la abrió Luis a mano. Luis pidió que, si se podía iniciar una sesión independiente de forma verificable, la iniciara el agente. Es un proceso aparte con su propia transcripción y no arrastra contexto de esta conversación.
@@ -268,7 +268,7 @@ test('Editar producto: cambio válido y rechazo de una cantidad negativa', async
 4. **Mensajes:** verifica el aviso "Producto registrado correctamente" (`role="status"`) antes de editar.
 
 **Qué sigue mal o sin comprobar:**
-1. **La versión con skill no se ejecutó.** Solo está validada estáticamente: `node --check` sin errores, `npx playwright test --list` la reconoce, y el agente principal revisó selectores y textos contra `public/index.html` y `public/app.js`. Hay que ejecutarla cuando se rote la contraseña.
+1. ~~La versión con skill no se ejecutó.~~ **Resuelto:** se ejecutó después de la rotación de la contraseña y pasó sin cambios (5.2 s), con 0 residuos. Antes solo estaba validada estáticamente (`node --check`, `--list` y revisión contra `public/app.js`).
 2. `test.skip` cuando faltan credenciales puede **ocultar** en CI un secreto mal configurado: la prueba saldría "skipped" en vez de fallar.
 3. Las dos versiones importan `supabase-js` desde el CDN para limpiar. Copian el patrón de las pruebas del Día 5 y dependen de la red.
 4. Es una sola prueba larga con varios casos. Si falla el primero, no se evalúan los siguientes.
@@ -287,7 +287,7 @@ test('Editar producto: cambio válido y rechazo de una cantidad negativa', async
 
 | # | Gravedad | Archivo | Hallazgo (resumen) | Atención |
 |---|---|---|---|---|
-| 1 | Media | `evidencias/con-skill.spec.mjs` | La prueba no está en `tests/`, así que CI no la ejecuta, y no consta que se haya ejecutado | **Aplazado, con motivo:** ejecutarla usa la contraseña de prueba expuesta el Día 6 y pendiente de rotar. Tampoco conviene que CI corra una prueba nueva sin validarla. Se moverá a `tests/` después de la rotación y de ejecutarla en verde |
+| 1 | Media | `evidencias/con-skill.spec.mjs` | La prueba no está en `tests/`, así que CI no la ejecuta, y no consta que se haya ejecutado | **Corregido** después de la rotación de la contraseña: integrada sin cambios en `tests/editar-producto.spec.mjs`, ejecutada en verde (local, 5/5) y ahora la corre GitHub Actions en el PR #26. Antes se había aplazado para no usar la contraseña expuesta |
 | 2 | Baja | `evidencias/sin-skill.spec.mjs` | `#id`, `nth` y manejadores de diálogo | **No aplica:** es la evidencia "sin skill"; se documenta en §5 |
 | 3 | Baja | `SKILL.md` | Pide `npm test`, que no ejecuta Playwright | **Corregido** (`8c8dc46`): exige `npx playwright test` y `npm test` |
 | 4 | Baja | `SKILL.md` | No advierte que las trazas graban credenciales | **Corregido** (`8c8dc46`): regla sobre `test-results/`, `playwright-report/` y `--trace=off` |
@@ -326,11 +326,11 @@ test('Editar producto: cambio válido y rechazo de una cantidad negativa', async
 - La skill se activó sola por su descripción: la sesión 2 la cargó como primera acción, sin que el prompt la mencionara.
 - Subagente: `git status` limpio antes y después y `find -newer` vacío.
 - Búsqueda de secretos: ningún archivo de `entregas/dia-07/` contiene la contraseña, el correo ni la llave.
-- **No ejecutado:** `npx playwright test` (necesita la contraseña pendiente de rotar). En el PR, GitHub Actions corre las 4 pruebas existentes con el secreto del repositorio.
+- `npx playwright test tests/editar-producto.spec.mjs --trace=off` → 1 passed (5.2 s); `npx playwright test --trace=off` → **5 passed**; consulta de solo lectura con la sesión de `prueba2` → 0 productos `PI-EDIT-`, `D7-EDIT-` y `D5-` residuales. Se ejecutó con `--trace=off` para no grabar credenciales. Antes de la rotación no se ejecutó nada con la contraseña expuesta.
 
 ## 11. Pendientes
 
-- [ ] José: rotar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD`. **Sin confirmar.** El 30/11 `gh secret list` muestra `TEST_PASSWORD` actualizado a las 00:09 UTC, pero José no ha confirmado el cambio en Supabase.
-- [ ] Después: copiar `evidencias/con-skill.spec.mjs` a `tests/editar-producto.spec.mjs`, ejecutar `npx playwright test` y registrar el resultado (hallazgo 1).
+- [x] José rotó la contraseña de `pchifus.prueba2` y actualizó `TEST_PASSWORD` (confirmado por José a Luis el 30/11; secreto actualizado a las 00:09 UTC según `gh secret list`). José verificó que la contraseña anterior ya no funciona.
+- [x] Prueba con skill integrada en `tests/editar-producto.spec.mjs` y ejecutada en verde (hallazgo 1).
 - [ ] Revisión de José y merge del PR.
 - [ ] Subir la carpeta a Drive.
