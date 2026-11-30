@@ -63,6 +63,10 @@ Después de borrar, `gh api repos/Antoniii28/mini-inventario/actions/artifacts` 
   - El paso de revisión, simulado con los valores reales de `.env`: pasa con el resultado limpio y bloquea (código 1) si se inserta la contraseña o aparece un reporte HTML.
   - `actionlint` sin errores.
 
+## Verificación en GitHub Actions (PR #29)
+- Ejecución [46338075960](https://github.com/Antoniii28/mini-inventario/actions/runs/46338075960): todos los pasos en `success`. Playwright: 4 passed. El paso de revisión imprimió "Resultado revisado: sin credenciales."
+- El artefacto `15340463568` (`resultado-playwright-junit`, 454 bytes) contiene solo `junit.xml`. Se descargó y se revisó con el detector: sin contraseña, sin correo y sin llave. La copia descargada se borró.
+
 ## Pendiente
 - [ ] **José:** revisar y aprobar el PR de esta rama antes que los demás PR. Las ramas sin esta corrección (por ejemplo `dia-08-mcp`, `dia-09-render` y `dia-10-incidente`) siguen usando el flujo anterior y volverían a publicar el reporte HTML si reciben un push. Antes de subir algo a ellas, hay que traer `main` con la corrección.
 - [ ] **José:** volver a cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD`, después de que se fusione esta corrección: la contraseña actual estuvo expuesta en los artefactos de la tabla.
