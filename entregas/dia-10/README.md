@@ -92,10 +92,11 @@ Prueba con Playwright (Edge) en la URL pública, el 30/11/2026 a las 01:47 UTC, 
   - la restricción sigue `convalidated = true`.
 
 ## 8. Cierre del ciclo (paso 7) — lo escribe Jose
-> ✍️ **Pendiente: lo escribe Jose** (nota N-4). Debe responder:
-> - ¿Qué aprendió el sistema con este incidente?
-> - ¿Cuál sería el siguiente requisito?
-> - ¿Qué le delegarías a un agente y qué seguirías revisando tú?
+> ⚠️ **BORRADOR PENDIENTE DE VALIDACIÓN DE JOSE.** Jose redactó este texto el 30/11/2026 como borrador. Todavía no lo confirma como su reflexión definitiva. Cuando lo valide (o lo corrija), se quita este aviso.
+
+- **¿Qué aprendió el sistema?** Aprendí que no basta con comparar los SKU tal como se escriben, porque pueden existir caracteres invisibles que provoquen productos duplicados. Es necesario normalizar los datos antes de guardarlos y validar que sean únicos.
+- **¿Cuál sería el siguiente requisito?** Implementar validaciones adicionales en los datos de los productos para mantener la integridad de la información y evitar inconsistencias en el inventario.
+- **¿Qué delegaría a un agente y qué seguiría revisando personalmente?** Delegaría al agente la ejecución de pruebas automatizadas, la detección de errores y las revisiones iniciales del código. Personalmente seguiría revisando los cambios importantes, la seguridad de los datos y el comportamiento del sistema en producción.
 
 ## 9. Prompts clave
 - Los prompts oficiales del Día 10 (investigación y corrección), adaptados al reporte 2: [`GUIA.md`](../../docs/actividades-oficiales/dia-10/GUIA.md) §5.

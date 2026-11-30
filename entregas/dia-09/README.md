@@ -9,7 +9,7 @@
 > **Estado:** ciclo completo.
 > - Falla controlada: `8a56438` dio `build_failed`.
 > - Reparación: `a0e52ec` quedó `live` y la URL pública se comprobó.
-> - Solo falta la captura del panel *Environment*, que toma Jose.
+> - Captura del panel *Environment* incluida.
 
 ## Objetivo
 "Hoy empaquetas tu aplicación, la publicas en Render con una URL real y usas el MCP de Render para leer una falla como lo harías en producción." (actividad oficial)
@@ -127,8 +127,18 @@
 - **Servicio durante la falla:** la URL pública se comprobó con peticiones HTTP.
 - **Reparación:** se comprobó con el despliegue `live` de `a0e52ec`, visto en eventos y logs del MCP, con peticiones HTTP a la URL pública y con el inicio de sesión real con Playwright.
 
-## Pendiente
-1. ⏳ **Captura que debe tomar Jose:** el panel de Render → *Environment* con los valores **ocultos**, donde solo se lean los nombres `SUPABASE_URL` y `SUPABASE_KEY`.
-   - Se guarda como `capturas/03-render-environment.png`.
-   - La pide la evidencia «las llaves están en el panel».
-2. ⏳ Jose agrega la URL pública en *Authentication → URL Configuration* de Supabase (*Redirect URLs*). Así los correos de confirmación pueden volver a Render. Es la nota N-4, no oficial.
+## Llaves en el panel de Render (evidencia «las llaves están en el panel»)
+- [`capturas/03-render-environment.png`](capturas/03-render-environment.png): captura que tomó Jose en Render → *mini-inventario* → *Environment*.
+- Muestra solo `SUPABASE_KEY` y `SUPABASE_URL`, con los valores **ocultos**.
+- El `.dockerignore` excluye `.env`, así que la imagen no lleva llaves: llegan del panel.
+
+## Criterios de aceptación oficiales
+- [x] **Servicio Render (Docker, Free)** con `SUPABASE_URL` y `SUPABASE_KEY` en el panel y *Auto-Deploy On Commit*.
+  - Evidencia: [`03-render-environment.png`](capturas/03-render-environment.png) y [`render-despliegue.txt`](evidencias/render-despliegue.txt).
+  - Los despliegues de `8a56438` y `a0e52ec` empezaron solos con `newCommit`.
+- [x] **La URL pública abre e inicia sesión.** Capturas: [`02-render-publico.png`](capturas/02-render-publico.png) y [`04-render-restaurado.png`](capturas/04-render-restaurado.png).
+- [x] **Despliegue fallido con `RUN npm run no-existe` y diagnóstico con el MCP.** Evidencia: [`render-falla-controlada.txt`](evidencias/render-falla-controlada.txt).
+- [x] **Despliegue reparado y URL comprobada.** Evidencia: [`render-restauracion.txt`](evidencias/render-restauracion.txt).
+
+## Pendiente (no oficial)
+- ⏳ Jose agrega la URL pública en *Authentication → URL Configuration* de Supabase (*Redirect URLs*). Así los correos de confirmación pueden volver a Render. Es la nota N-4: no es un requisito de la rúbrica.
