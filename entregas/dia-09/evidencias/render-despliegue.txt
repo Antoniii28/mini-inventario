@@ -1,0 +1,43 @@
+Día 9 · Evidencia del primer despliegue en Render (obtenida con el MCP oficial de Render, solo lectura)
+Fecha de la consulta: 2026-11-28 23:22 UTC. Sin secretos: la llave publishable aparece recortada.
+
+== list_services (workspace "JoseAntonio's workspace") ==
+mini-inventario  srv-dc5291l6e07s739512dg  web_service  runtime=docker  plan=free  region=oregon
+  branch=dia-09-render  autoDeploy=yes (trigger=commit)  dockerfilePath=Dockerfile  previews=off
+  url=https://mini-inventario-j806.onrender.com   creado 2026-11-28T00:47:02Z (por Jose, en el panel)
+jafora-web / jafora-api: solo se listaron; no se consultaron ni modificaron.
+
+== list_deploys (mini-inventario) ==
+dep-dc5291l6e07s739512sg  status=live  trigger=manual
+  commit 8de0d6f "docs: numeración de pendientes del Día 9"
+  startedAt 00:47:02.976Z  finishedAt 00:47:27.509Z  (≈24.5 s)
+
+== list_logs (resumen fiel, en orden) ==
+00:47:07 ==> Cloning from https://github.com/Antoniii28/mini-inventario
+00:47:08 ==> Checking out commit 8de0d6f… in branch dia-09-render
+00:47:09 #6 [1/6] FROM docker.io/library/node:22.23.5-alpine
+00:47:11 #7 [2/6] WORKDIR /app
+00:47:11 #8 [3/6] COPY package.json package-lock.json ./
+00:47:11 #9 [4/6] RUN npm ci --omit=dev && npm cache clean --force
+00:47:12 #9 added 68 packages, and audited 69 packages in 775ms · found 0 vulnerabilities
+00:47:12 #9 npm warn using --force Recommended protections disabled.   <- viene de "npm cache clean --force"; es esperado, no es un error
+00:47:12 #10 [5/6] COPY server.js ./
+00:47:12 #11 [6/6] COPY public ./public
+00:47:16 ==> Deploying...
+00:47:22 Mini Inventario escuchando en http://0.0.0.0:10000      <- Render asigna PORT=10000; el servidor escucha en 0.0.0.0
+00:47:27 ==> Your service is live 🎉
+00:47:27 ==> Available at your primary URL https://mini-inventario-j806.onrender.com
+00:52:29 ==> Detected service running on port 10000
+
+== Comprobación de la URL pública (curl, 2026-11-28 23:22 UTC) ==
+GET /           -> 200 en 12.5 s   (el servicio Free estaba dormido y despertó)
+GET /config.js  -> 200, Cache-Control: no-store
+   window.SUPABASE_URL = "https://snefrzzosulngvootger.supabase.co";
+   window.SUPABASE_KEY = "sb_publishable_W55FMb…";   (solo la llave publishable)
+GET /.env       -> 404
+GET /server.js  -> 404
+
+== Inicio de sesión en la URL pública (Playwright con Edge, usuario de prueba pchifus.prueba2@example.com) ==
+OK sesión pchifus.prueba2@example.com · filas 2 · captura capturas/02-render-publico.png
+=> La app en Render se conecta a Supabase: Auth inicia la sesión y la tabla productos devuelve
+   solo las 2 filas de ese usuario (RLS).
