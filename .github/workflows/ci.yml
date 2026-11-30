@@ -35,9 +35,9 @@ jobs:
 
       # playwright.config.mjs carga .env solo si existe; en CI las variables
       # llegan desde los secretos del repositorio y no se escribe ningún archivo.
-      # --trace=off: las trazas graban las peticiones de red (incluida la
-      # contraseña de prueba) y el reporte se publica como artefacto en un
-      # repositorio público. Localmente se siguen guardando las trazas.
+      # Con CI=true la configuración apaga las trazas, las capturas y el video,
+      # y cambia el reporte HTML por JUnit. El reporte HTML no se publica: guarda
+      # el texto escrito en los campos, incluida la contraseña de prueba.
       - name: Ejecutar pruebas Playwright
         env:
           CI: 'true'
@@ -47,11 +47,39 @@ jobs:
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
         run: npx playwright test --trace=off
 
-      - name: Subir reporte de Playwright
+      # Antes de publicar, se comprueba que el resultado no contenga la
+      # contraseña, el correo ni la llave. Si aparece alguno, no se publica
+      # nada y el paso falla. Nunca se imprimen los valores.
+      - name: Revisar que el resultado no tenga credenciales
+        id: revisar
         if: ${{ !cancelled() }}
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        run: |
+          # Solo se publica junit.xml. Si aparecen un reporte HTML, trazas,
+          # capturas o videos, la configuración cambió: se detiene todo.
+          extras=$(find test-results \( -name '*.zip' -o -name '*.png' -o -name '*.jpg' -o -name '*.webm' \) 2>/dev/null | head -1)
+          if [ -e playwright-report ] || [ -n "$extras" ]; then
+            echo "::error::Se generó un reporte HTML, trazas o capturas en CI; no se publica nada."
+            exit 1
+          fi
+          test -f resultados-ci/junit.xml || { echo "::warning::No hay resultados que publicar."; exit 0; }
+          for valor in "$TEST_PASSWORD" "$TEST_EMAIL" "$SUPABASE_KEY"; do
+            [ -n "$valor" ] || continue
+            if grep -rqF -- "$valor" resultados-ci/; then
+              echo "::error::El resultado contiene una credencial; no se publica."
+              exit 1
+            fi
+          done
+          echo "Resultado revisado: sin credenciales."
+
+      - name: Subir resultado de Playwright (JUnit revisado)
+        if: ${{ !cancelled() && steps.revisar.outcome == 'success' && hashFiles('resultados-ci/junit.xml') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: reporte-playwright
-          path: playwright-report/
+          name: resultado-playwright-junit
+          path: resultados-ci/junit.xml
           if-no-files-found: error
           retention-days: 7
