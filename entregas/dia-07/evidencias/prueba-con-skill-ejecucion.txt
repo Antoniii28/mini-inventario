@@ -1,0 +1,34 @@
+# Día 7 · Ejecución de la prueba generada con la skill (sin cambios en el código)
+# Fecha: 2026-11-29 18:30:51 CST · rama dia-07-skill · contraseña de prueba ya rotada (confirmado por José)
+# SHA-256 tests/editar-producto.spec.mjs: 8b0450111c789039d9e5b535f0b7b36870ef5b6e6eae2c0be4de9e99a254eaf1
+# Comando: npx playwright test tests/editar-producto.spec.mjs --trace=off
+
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/editar-producto.spec.mjs:7:1 › Editar producto: cambio válido y rechazo de una cantidad negativa (5.2s)
+
+  1 passed (5.8s)
+exit=0
+
+# Comprobación de residuos (consulta de solo lectura con la sesión de prueba2, RLS):
+# select count(*) where sku ilike ... → {"PI-EDIT-%":0,"D7-EDIT-%":0,"D5-%":0}
+
+# Suite completa · 2026-11-29 18:31:16 CST
+# Comando: npm test
+# tests 13
+# pass 13
+# fail 0
+
+# Comando: npx playwright test --trace=off
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/editar-producto.spec.mjs:7:1 › Editar producto: cambio válido y rechazo de una cantidad negativa (4.1s)
+  ✓  2 tests/existencias-bajas.spec.mjs:4:1 › Día 5 - Alerta de existencias bajas (3.1s)
+  ✓  3 tests/login.spec.mjs:3:1 › Día 5 - Inicio de sesión correcto (1.1s)
+  ✓  4 tests/password-incorrecta.spec.mjs:3:1 › Día 5 - Contraseña incorrecta (1.1s)
+  ✓  5 tests/registrar-producto.spec.mjs:4:1 › Día 5 - Registrar producto (2.2s)
+
+  5 passed (12.0s)
+exit=0

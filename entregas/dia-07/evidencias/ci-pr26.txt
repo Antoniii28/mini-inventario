@@ -1,0 +1,19 @@
+# Día 7 · GitHub Actions del PR #26 con la prueba de edición integrada
+# Obtenido el 2026-11-30 00:33 UTC · commit fe18298
+
+$ gh pr checks 26
+Pruebas Node.js y Playwright	pass	1m8s	https://github.com/Antoniii28/mini-inventario/actions/runs/46329465899/job/141555686973	
+
+$ gh run view 46329465899 --log (extracto)
+# tests 13
+# pass 13
+# fail 0
+﻿2026-11-30T00:32:53.4829003Z ##[group]Run npx playwright test --trace=off
+^[[36;1mnpx playwright test --trace=off^[[0m
+  ✓  1 tests/editar-producto.spec.mjs:7:1 › Editar producto: cambio válido y rechazo de una cantidad negativa (4.3s)
+  ✓  2 tests/existencias-bajas.spec.mjs:4:1 › Día 5 - Alerta de existencias bajas (3.1s)
+  ✓  3 tests/login.spec.mjs:3:1 › Día 5 - Inicio de sesión correcto (1.1s)
+  ✓  4 tests/password-incorrecta.spec.mjs:3:1 › Día 5 - Contraseña incorrecta (1.1s)
+  ✓  5 tests/registrar-producto.spec.mjs:4:1 › Día 5 - Registrar producto (2.1s)
+  5 passed (15.7s)
+artefacto: reporte-playwright 229472 bytes
