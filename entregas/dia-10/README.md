@@ -2,7 +2,7 @@
 
 **Equipo:** Pchifus
 **Responsable:** Jose Antonio Flores Cuamatzi (`Antoniii28`), con el agente (Claude Code)
-**Rama:** `dia-10-incidente` · **Issue:** [#27](https://github.com/Antoniii28/mini-inventario/issues/27) · **Pull Request:** _se completa al abrirlo_
+**Rama:** `dia-10-incidente` · **Issue:** [#27](https://github.com/Antoniii28/mini-inventario/issues/27) · **Pull Request:** [#28](https://github.com/Antoniii28/mini-inventario/pull/28)
 **URL pública:** https://mini-inventario-j806.onrender.com
 **Instrucciones oficiales:** [`docs/actividades-oficiales/dia-10/GUIA.md`](../../docs/actividades-oficiales/dia-10/GUIA.md)
 
@@ -65,7 +65,10 @@ Prueba con Playwright (Edge) en la URL pública, el 30/11/2026 a las 01:47 UTC, 
 
 ## 7. Publicar y verificar (paso 6)
 ⏳ Pendiente. Este paso se completa con datos reales cuando ocurra:
-- [ ] PR que cierra #27, con el CI en verde.
+- [x] PR [#28](https://github.com/Antoniii28/mini-inventario/pull/28) que cierra #27, con el CI en verde.
+  - 30/11, 03:00 UTC: se integró `main` con el CI seguro del PR #29 (commit `181bd5b`).
+  - La ejecución [46344264371](https://github.com/Antoniii28/mini-inventario/actions/runs/46344264371) dio `npm test` 19/19 y Playwright 5 passed.
+  - El paso «Revisar que el resultado no tenga credenciales» terminó con éxito y solo se publicó `resultado-playwright-junit`. Ya no se publica el reporte HTML.
 - [ ] Revisión de Luis y fusión.
 - [ ] Despliegue `live` en Render, comprobado con el MCP.
 - [ ] El caso se repite en la URL pública y se rechaza, con captura.
@@ -94,6 +97,11 @@ Desde que se aplicó la migración, la base de producción **ya** rechaza las va
 - **Aprobado:** inserción de verificación por la API **después** de la migración, esperando el rechazo. Solo el SKU canónico de control se guardó, y se borró de inmediato.
 - **Rechazado:** insertar datos inválidos directo en producción para "fabricar" el incidente, y quitar validaciones o restricciones. La reproducción se hizo solo con la interfaz.
 - **Rechazado:** borrar por prefijo. La limpieza se hizo siempre por SKU exacto.
+- **Pedido por Jose (30/11, después del PR #29):** volver a rotar la contraseña de `prueba2` y actualizar el secreto `TEST_PASSWORD`.
+  - El valor nunca se imprimió: pasó a `gh secret set` por la entrada estándar.
+  - Se comprobó que la contraseña nueva funciona y que la anterior se rechaza (`invalid_credentials`).
+  - El secreto se actualizó a las 02:58:40 UTC y el CI posterior inició sesión con él.
+  - Las pruebas solo se ejecutaron después de integrar el flujo seguro.
 
 ## 12. Cómo se comprobó
 - **Producción:** reproducción con Playwright en la URL pública, cruzada con los logs de Supabase y los de Render.
