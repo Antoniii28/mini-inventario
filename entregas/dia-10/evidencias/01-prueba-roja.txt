@@ -1,0 +1,41 @@
+# Día 10 · Pruebas ANTES de la corrección (rama dia-10-incidente, commit base a8755f1 = main)
+# Fecha: 2026-11-30T01:50:13Z · usuario de prueba prueba2 · --trace=off
+
+$ node --test tests/sku.test.mjs
+not ok 1 - normalizeSku existe
+not ok 2 - normalizeSku quita caracteres invisibles de formato
+not ok 3 - normalizeSku convierte espacios Unicode en un espacio normal y recorta
+not ok 4 - normalizeSku aplica NFKC (caracteres de ancho completo)
+not ok 5 - validateProduct guarda el SKU normalizado
+not ok 6 - validateProduct rechaza un SKU formado solo por caracteres invisibles
+# tests 6
+# pass 0
+# fail 6
+
+$ npx playwright test tests/sku-duplicado-invisible.spec.mjs --trace=off
+[WebServer] .env not found. Continuing without it.
+Running 1 test using 1 worker
+  ✘  1 tests\sku-duplicado-invisible.spec.mjs:11:1 › Día 10 - Un SKU que se ve igual a uno existente se rechaza (13.5s)
+  1) tests\sku-duplicado-invisible.spec.mjs:11:1 › Día 10 - Un SKU que se ve igual a uno existente se rechaza 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByRole('alert').filter({ hasText: 'Ya tienes un producto con ese SKU' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" getByRole('alert').filter({ hasText: 'Ya tienes un producto con ese SKU' }) with timeout 5000ms
+      - waiting for getByRole('alert').filter({ hasText: 'Ya tienes un producto con ese SKU' })
+      49 |     for (const variante of variantes) {
+      50 |       await registrar(variante.nombre, variante.sku);
+    > 51 |       await expect(page.getByRole('alert').filter({ hasText: 'Ya tienes un producto con ese SKU' })).toBeVisible();
+         |                                                                                                      ^
+      52 |       await expect(page.getByRole('cell', { name: variante.nombre, exact: true })).toHaveCount(0);
+      53 |     }
+      54 |
+        at C:\Users\josea\Documents\mini-inventario-dia08\tests\sku-duplicado-invisible.spec.mjs:51:102
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\sku-duplicado-invisible-Dí-d4761--a-uno-existente-se-rechaza\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: test-results\sku-duplicado-invisible-Dí-d4761--a-uno-existente-se-rechaza\error-context.md
+  1 failed
+    tests\sku-duplicado-invisible.spec.mjs:11:1 › Día 10 - Un SKU que se ve igual a uno existente se rechaza 
