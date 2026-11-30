@@ -48,6 +48,16 @@ Los 21 artefactos que existían contenían una contraseña: 11 la actual al 30/1
 
 Después de borrar, `gh api repos/Antoniii28/mini-inventario/actions/artifacts` devuelve `total_count: 0`. Antes ya se había borrado el artefacto `15241299671` (Día 6, ver `artefacto-eliminado.txt`).
 
+### Artefactos nuevos después de la limpieza
+Mientras se preparaba esta corrección, dos ramas que todavía usan el flujo anterior volvieron a publicar el reporte HTML. El detector los marcó con credencial y se eliminaron:
+
+| Artefacto | Ejecución | Rama | Creado (UTC) | Resultado |
+|---|---|---|---|---|
+| `15340658099` | [46337809722](https://github.com/Antoniii28/mini-inventario/actions/runs/46337809722) | `dia-10-incidente` | 2026-11-30T01:56:53Z | eliminado |
+| `15340288014` | [46337961519](https://github.com/Antoniii28/mini-inventario/actions/runs/46337961519) | `docs/estado-entregas` | 2026-11-30T01:58:34Z | eliminado |
+
+En total se eliminaron 23 artefactos el 30/11. Al terminar, solo quedan 3, todos `resultado-playwright-junit` del flujo corregido y revisados sin credenciales. **Mientras el PR #29 no esté en `main`, cualquier push a una rama con el flujo anterior vuelve a publicar la contraseña.**
+
 ## Historial de Git (riesgo que sigue abierto)
 - Se revisaron todos los blobs de todas las ramas locales y remotas con el mismo detector. Solo `entregas/dia-06/reporte-playwright/index.html` (blob `b76590376b`, agregado en el commit `789ff92`) contiene una contraseña: la **anterior**, que José ya rotó y que ya no funciona, junto con el correo de prueba. La contraseña actual no aparece en ningún commit.
 - Esta rama quita el archivo de los archivos actuales, pero **sigue accesible en el historial** (en GitHub, abriendo el commit `789ff92` o el blob). Para borrarlo del historial habría que reescribirlo con `git filter-repo` y `push --force` en todas las ramas, y GitHub conserva una caché. **No se hizo:** requiere la autorización de José y de Luis. Como esa contraseña ya no sirve, el riesgo que queda es la exposición del correo de prueba.
