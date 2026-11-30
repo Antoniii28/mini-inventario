@@ -42,6 +42,7 @@ TEST_PASSWORD	2026-11-27T07:15:58Z
 - Los creó José (propietario del repositorio, bloqueo B4) con `gh secret set`. Luis comprobó los nombres con `gh secret list`.
 - `ci.yml` no contiene valores. En los registros de Actions aparecen como `***`.
 - Ver la sección 7: un artefacto llegó a contener la contraseña de prueba. Se detectó, se borró y se corrigió.
+- Después del incidente, José cambió la contraseña de `pchifus.prueba2` y actualizó `TEST_PASSWORD`. Ahora `gh secret list` muestra `TEST_PASSWORD 2026-11-30T00:09:43Z`.
 
 ## 4. Demostración verde → rojo → verde (mismo PR #23)
 
@@ -100,7 +101,7 @@ El agente configuró que se subiera `playwright-report/` completo como artefacto
 - **Acciones:**
   1. Luis autorizó borrar el artefacto `15241299671` (`gh api -X DELETE …`). La ejecución 2 ya no tiene artefactos. Comprobación con la API de GitHub: [`evidencias/artefacto-eliminado.txt`](evidencias/artefacto-eliminado.txt) (404 y `total_count` 0).
   2. `ci.yml` ahora ejecuta `npx playwright test --trace=off`. El artefacto de la ejecución 3 se revisó igual: no contiene la contraseña, el correo ni la llave.
-- **Pendiente de seguridad:** el artefacto estuvo publicado unos minutos (01:18 a 01:21 UTC del 28/11). Por precaución hay que **cambiar la contraseña de `pchifus.prueba2`** y actualizar el secreto `TEST_PASSWORD` (José, como propietario).
+- **Rotación de la contraseña (resuelto):** el artefacto estuvo publicado unos minutos (01:18 a 01:21 UTC del 28/11). Por precaución, José, como propietario, cambió la contraseña de `pchifus.prueba2` en Supabase y actualizó el secreto `TEST_PASSWORD` (30/11, 00:09 UTC). José confirmó a Luis que la contraseña anterior ya no funciona y que las pruebas de Playwright pasan con la nueva. Las pruebas del PR #26 en GitHub Actions también pasaron con el secreto nuevo (ejecución [46329465899](https://github.com/Antoniii28/mini-inventario/actions/runs/46329465899)). Ningún documento contiene la contraseña anterior ni la nueva.
 
 **Error 2 — la primera versión de `ci.yml` escribía un `.env` y quitaba el reporte HTML.**
 La primera versión (commit `d9563b5`) creaba un archivo `.env` con los cuatro secretos dentro del runner y ejecutaba `--reporter=list,junit`. Eso reemplazaba el reporte HTML y subía solo un XML. El agente lo detectó al comparar el flujo con la guía oficial y con el handoff: la configuración de `main` ya arranca sin `.env`. Se corrigió en `9b6b559`.
@@ -142,7 +143,7 @@ La primera versión (commit `d9563b5`) creaba un archivo `.env` con los cuatro s
 ## 12. Pendientes
 
 - [x] Sección 6: causa de la falla con las palabras de Luis (29/11).
-- [ ] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José). **Sin confirmar.** El 30/11 `gh secret list` muestra `TEST_PASSWORD` actualizado a las 00:09 UTC, pero José no ha confirmado que la contraseña haya cambiado en Supabase.
+- [x] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José). **Confirmado por José:** el secreto se actualizó el 30/11 a las 00:09 UTC, la contraseña anterior ya no funciona y las pruebas pasan con la nueva.
 - [x] Revisión de José y merge del PR #23: José lo aprobó y lo fusionó el 28/11/2026 a las 23:31 UTC (merge `b97bf66`).
   - **Nota del equipo:** la actividad dice que el merge lo hace el estudiante después de la revisión. En este caso lo hizo José, el revisor y propietario del repositorio.
 - [ ] Subir la carpeta a Drive después del merge.

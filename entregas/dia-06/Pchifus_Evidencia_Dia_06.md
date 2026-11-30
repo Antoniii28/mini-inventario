@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 6
 
-> **Estado: EN REVISIÓN (PR #25).** Datos reales al 30/11/2026. PR #23 fusionado. Pendientes: revisión del PR #25 (José), confirmación de la rotación de la contraseña de prueba (José) y subida a Drive (Luis).
+> **Estado: EN REVISIÓN (PR #25).** Datos reales al 30/11/2026. PR #23 fusionado. José confirmó la rotación de la contraseña de prueba y la actualización de `TEST_PASSWORD`. Pendientes: revisión del PR #25 (José) y subida a Drive (Luis).
 
 | Campo | Valor |
 |---|---|
@@ -31,7 +31,7 @@ La bitácora debe incluir:
 
 ## Revisión contra la rúbrica oficial (antes de subir)
 - [x] **Flujo de CI** (25 pts): `pull_request` hacia `main`, `ubuntu-latest`, Node 22, `npm ci`, Chromium, pruebas y artefacto.
-- [x] **Secretos** (15 pts): 4 secretos en GitHub, ninguno en el código. Incidente del artefacto corregido (README §7); falta cambiar la contraseña.
+- [x] **Secretos** (15 pts): 4 secretos en GitHub, ninguno en el código. Incidente del artefacto corregido (README §7) y contraseña de prueba rotada por José (confirmado).
 - [x] **Rojo y verde** (20 pts): PR #23, ejecuciones 46092041998 ✅, 46092373479 ❌ y 46092826256 ✅.
 - [x] **Diagnóstico** (20 pts): el agente usó `gh`, y Luis explica la causa con sus palabras (README §6).
 - [x] **Bitácora** (20 pts): prompts, errores de la IA, comandos aprobados y rechazados, y comprobación.
