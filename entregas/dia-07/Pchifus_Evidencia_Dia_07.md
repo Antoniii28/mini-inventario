@@ -26,6 +26,7 @@ La bitácora debe incluir:
 - [x] Salida del subagente `revisor-pr` con 8 hallazgos: `evidencias/revisor-pr-salida.md`
 - [x] Salida de `git status` sin cambios: `evidencias/revisor-pr-git-status.md`
 - [x] Ejecución de la prueba con skill y suite completa: `evidencias/prueba-con-skill-ejecucion.txt`
+- [x] GitHub Actions en verde con la prueba integrada: `evidencias/ci-pr26.txt`
 
 ## Revisión contra la rúbrica oficial (antes de subir)
 - [x] **Skill** (25 pts): `.claude/skills/pruebas-inventario/SKILL.md`, con `name`, `description` y las 6 reglas; se activó sola en la sesión 2.

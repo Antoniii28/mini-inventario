@@ -327,6 +327,7 @@ test('Editar producto: cambio válido y rechazo de una cantidad negativa', async
 - Subagente: `git status` limpio antes y después y `find -newer` vacío.
 - Búsqueda de secretos: ningún archivo de `entregas/dia-07/` contiene la contraseña, el correo ni la llave.
 - `npx playwright test tests/editar-producto.spec.mjs --trace=off` → 1 passed (5.2 s); `npx playwright test --trace=off` → **5 passed**; consulta de solo lectura con la sesión de `prueba2` → 0 productos `PI-EDIT-`, `D7-EDIT-` y `D5-` residuales. Se ejecutó con `--trace=off` para no grabar credenciales. Antes de la rotación no se ejecutó nada con la contraseña expuesta.
+- **GitHub Actions (PR #26, ejecución `46329465899`):** `npm test` 13/13 y Playwright **5 passed**, incluida `editar-producto.spec.mjs`, con el secreto ya rotado → [`evidencias/ci-pr26.txt`](evidencias/ci-pr26.txt).
 
 ## 11. Pendientes
 
