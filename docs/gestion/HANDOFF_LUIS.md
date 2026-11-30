@@ -20,14 +20,18 @@ No necesitas acceso al panel de Supabase para los Días 5 a 7: solo la URL, la l
 
 Detalles e implicaciones por día: `docs/diseno.md` § "Proyecto Supabase oficial" (PR #16).
 
-## Estado (27/11)
-- Día 5 **integrado** en `main` (PR #17, `2a4c370`). Verificado sobre `main`: `npm test` 13/13 y `npx playwright test` 4/4 con `CI=1` y sin `.env`; 0 residuos.
-- Pendiente del Día 5: **issue [#18](https://github.com/Antoniii28/mini-inventario/issues/18)**: falla roja hecha **a mano**, prompts reales, `Pchifus_Evidencia_Dia_05.md` y sección de pendientes. Se corrige en un PR aparte (`docs/dia-05-bitacora`, con `Refs #11`) **antes** de subir el Día 5 a Drive.
-- Día 6 **desbloqueado**: los 4 secretos de Actions existen desde el 27/11 (`gh secret list` muestra `SUPABASE_KEY`, `SUPABASE_URL`, `TEST_EMAIL` y `TEST_PASSWORD`; proyecto oficial y `prueba2`).
+## Estado (30/11)
+| Día | Estado | PR en `main` | Drive |
+|---|---|---|---|
+| 5 | **Completado** | #17 (`2a4c370`) y bitácora #22 (`551b62e`; issue #18 cerrado) | [Subido](https://drive.google.com/drive/folders/1mY7USfWQa6KEzj97YYmJODwF40sLzFFh) |
+| 6 | **Completado** | #23 (`b97bf66`), CI seguro #29 (`9feca84`) y cierre #25 (`6b0ddeb`) | [Subido](https://drive.google.com/drive/folders/1wJXucPumBVCk8-S-eG8b2NaeZ738iE5f) |
+| 7 | **Completado** | #26 (`c682e2c`) | [Subido](https://drive.google.com/drive/folders/1lS-rXPmUFCjxcmxUWONBjaTvN43-K124) |
+
+- **Contraseña de `prueba2`:** se rotó el 30/11 después del incidente del reporte HTML. El secreto `TEST_PASSWORD` ya tiene la nueva. Si corres las pruebas en tu equipo, pídele a Jose la contraseña nueva por un canal privado.
 
 ## Ahora mismo
-1. Día 6, desde `main`: `git switch main && git pull --ff-only && git switch -c dia-06-ci`.
-2. En paralelo, el issue #18 en su propia rama, sin mezclarlo con `dia-06-ci`.
+- Revisar el PR [#19](https://github.com/Antoniii28/mini-inventario/pull/19), con esta tabla y los documentos de gestión.
+- El PR [#31](https://github.com/Antoniii28/mini-inventario/pull/31) ya tiene tu aprobación y solo falta fusionarlo.
 
 ## Día 5 (referencia)
 | Tema | Detalle |
@@ -42,7 +46,7 @@ Detalles e implicaciones por día: `docs/diseno.md` § "Proyecto Supabase oficia
 | Empieza cuando | **Ya**: el Día 5 está en `main` y los secretos existen |
 | Rama | `dia-06-ci`, desde `main` |
 | Secretos | Ya creados por Jose (B4). No los vuelvas a crear ni pegues valores en el chat |
-| Puntos clave del flujo | Node 22; `npm ci`; `npx playwright install --with-deps chromium`; `npx playwright test` con `env:` tomado de `${{ secrets.* }}`; subir `playwright-report/` con `actions/upload-artifact` (y `if: always()` para tenerlo también cuando falle). La configuración de `main` ya arranca sin `.env` y genera el reporte HTML |
+| Puntos clave del flujo | Node 22; `npm ci`; `npx playwright install --with-deps chromium`; `npx playwright test` con `env:` tomado de `${{ secrets.* }}`; **no** publicar `playwright-report/`: el reporte HTML guarda el texto escrito en los campos, incluida la contraseña de prueba (incidente del 30/11). Desde el PR #29, en CI Playwright usa `list` y JUnit, sin trazas, capturas ni video. Un paso revisa que no haya credenciales y solo se sube `resultado-playwright-junit`. El reporte HTML queda solo en local y nunca se sube ni se comparte |
 | Puede modificar | `.github/workflows/ci.yml`, `entregas/dia-06/**` y el cambio temporal que rompe una prueba (después se revierte) |
 | Acciones personales | Capturas en verde, rojo y verde del **mismo** PR; pedir el diagnóstico sin dar pistas; explicar la causa **con tus palabras**; merge después de la revisión de Jose |
 | Comandos | `gh secret list` · `gh pr checks` · `gh run list` · `gh run view --log-failed` |

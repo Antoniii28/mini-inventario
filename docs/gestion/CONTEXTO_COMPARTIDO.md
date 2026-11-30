@@ -2,7 +2,7 @@
 
 > Fuente de contexto para cualquier agente (Claude Code, Codex u otro) que trabaje en este repositorio.
 > **Léelo completo antes de actuar.** Si algo aquí contradice una actividad oficial en `docs/actividades-oficiales/`, gana la actividad oficial; repórtalo.
-> Actualizado: 2026-11-25.
+> Actualizado: 2026-11-30.
 
 ## 1. Proyecto
 - Aplicación web para administrar el inventario de productos de un establecimiento de comida.
@@ -20,7 +20,7 @@ Navegador (HTML + CSS + JS sin framework + supabase-js desde CDN)
 ```
 - Express **no** tiene API de productos. La seguridad de los datos la aplica **RLS** en PostgreSQL.
 - Día 3 (PR #9, en `main`): `server.js`, `public/index.html`, `public/app.js`, `public/logic.mjs`, `public/styles.css`, `supabase/schema.sql` (solo histórico desde el Día 4), `tests/logic.test.mjs` (`node --test`).
-- Día 4 (PR #16, en revisión): `supabase/migrations/*.sql` (ya aplicadas en el proyecto oficial, DT-8), `tests/server.test.mjs`, `.mcp.json` (MCP limitado al proyecto) y `.claude/skills/supabase*`.
+- Día 4 (PR #16, en `main`): `supabase/migrations/*.sql` (ya aplicadas en el proyecto oficial, DT-8), `tests/server.test.mjs`, `.mcp.json` (MCP limitado al proyecto) y `.claude/skills/supabase*`.
 - Día 8 agrega `mcp-inventario/server.py` (Python 3.12 + FastMCP + psycopg) con el rol `inventario_lector`.
 
 ## 3. Tecnologías (no sustituir)
@@ -45,11 +45,13 @@ Node.js 22 · Express · HTML, CSS y JavaScript sin framework · Supabase (Auth 
 | 1 | Jose | `docs/dia-01-*` | — | #1, #2 | Completado |
 | 2 | Jose | `dia-02-planeacion` | HU #3 a #7 | #8 | Completado |
 | 3 | Luis | `feature/dia-03-desarrollo` | HU #3 a #7 | #9 | Completado (merge `c0abc7d`) |
-| 4 | Jose | `dia-04-supabase` | #10 | #16 | **Integrado** (falta Drive) |
-| 5 | Luis | `dia-05-pruebas` | #11 | #17 | **Integrado**; bitácora pendiente (#18) |
-| 6 | Luis | `dia-06-ci` | #12 | — | Pendiente |
-| 7 | Luis | `dia-07-skill` | #13 | — | Pendiente |
-| 8 | Jose | `dia-08-mcp` | #14 | — | En progreso (worktree `mini-inventario-dia08`) |
+| 4 | Jose | `dia-04-supabase` | #10 | #16 | **Completado** (subido a Drive) |
+| 5 | Luis | `dia-05-pruebas` | #11, #18 | #17, #22 | **Completado** (subido a Drive) |
+| 6 | Luis | `dia-06-ci` | #12 | #23, #29, #25 | **Completado** (subido a Drive) |
+| 7 | Luis | `dia-07-skill` | #13 | #26 | **Completado** (subido a Drive) |
+| 8 | Jose | `dia-08-mcp` | #14 | #21 | **Integrado**; falta subirlo a Drive |
+| 9 | Jose | `dia-09-render` | — | #20, #24, #30 (bitácora final: #31) | **Integrado y subido a Drive**; falta fusionar #31 |
+| 10 | Jose | `dia-10-incidente` | #27 | #28 (bitácora final: #31) | **Integrado y subido a Drive**; falta fusionar #31 |
 
 El estado detallado está en [`PLAN_TRABAJO_DIAS_04_A_08.md`](PLAN_TRABAJO_DIAS_04_A_08.md). Actualízalo en el PR de cada día.
 
@@ -66,14 +68,15 @@ Día 4 → Día 5 → Día 6 → Día 7 (el Día 5 puede empezar desde la rama d
 - Las verificaciones de seguridad e inyección se hacen **solo con datos de prueba**.
 - Sin acciones destructivas, sin `push --force`, sin borrar archivos sin autorización y sin commits directos a `main`.
 - `git add` con rutas explícitas. No subir `material-profesor/` ni `actividad-dia-*` de la raíz.
+- **Playwright en CI (PR #29):** no publicar el reporte HTML (`playwright-report/`), trazas, capturas ni video. Pueden contener la contraseña de prueba. Solo se sube `resultado-playwright-junit` después del paso que revisa que no tenga credenciales. El reporte HTML local tampoco se sube a `entregas/` ni a Drive.
 - No fusionar un PR sin la revisión del otro integrante.
 
 ## 8. Bloqueos abiertos
 B3 Node ≥ 22.20 en la computadora de Luis · B4 secretos de Actions solo del propietario · B5 modalidad individual frente al trabajo repartido y el proyecto compartido · B6 política del lector `using (true)` en el proyecto compartido. Detalle en la sección 2 del plan.
 
 ## 9. Próximo paso de cada integrante
-- **Jose:** subir el Día 4 a Drive; autorizar el SQL del lector (Día 8); liberar memoria para Docker (Día 9); consultar al profesor el incidente del Día 10 ([`HANDOFF_JOSE.md`](HANDOFF_JOSE.md)).
-- **Luis:** issue #18 (bitácora del Día 5) en un PR aparte; Día 6 en `dia-06-ci` desde `main`; luego el Día 7 ([`HANDOFF_LUIS.md`](HANDOFF_LUIS.md)).
+- **Jose:** subir el Día 8 a Drive ([`HANDOFF_JOSE.md`](HANDOFF_JOSE.md)).
+- **Luis:** revisar el PR #19; el #31 ya tiene su aprobación y falta fusionarlo ([`HANDOFF_LUIS.md`](HANDOFF_LUIS.md)).
 
 ## 10. Cómo trabaja un agente aquí
 1. `git fetch` y `git switch main` y `git pull --ff-only`. Crear o usar la rama del día.
