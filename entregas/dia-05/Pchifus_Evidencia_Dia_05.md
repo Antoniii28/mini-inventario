@@ -9,7 +9,7 @@
 | Issue | [#11](https://github.com/Antoniii28/mini-inventario/issues/11) · bitácora: [#18](https://github.com/Antoniii28/mini-inventario/issues/18) |
 | Pull Request | Código: [#17](https://github.com/Antoniii28/mini-inventario/pull/17) (fusionado, `2a4c370`) · Bitácora: [#22](https://github.com/Antoniii28/mini-inventario/pull/22) (fusionado, `551b62e`) |
 | Bitácora | [`entregas/dia-05/README.md`](README.md) |
-| Subido a Google Drive | ☑ Sí. Lo subió Jose el 29/11/2026, en la carpeta del equipo [Equipo-PChifus](https://drive.google.com/drive/folders/1J9en4MIlL_VQNVOLTgt5q7tbEHxnMAC7) |
+| Subido a Google Drive | ☑ Sí. Lo subió Jose el 29/11/2026, en la [carpeta Día 5](https://drive.google.com/drive/folders/1mY7USfWQa6KEzj97YYmJODwF40sLzFFh) (dentro de [Equipo-PChifus](https://drive.google.com/drive/folders/1J9en4MIlL_VQNVOLTgt5q7tbEHxnMAC7)) |
 
 ## Qué pide el profesor (texto oficial)
 Enlace al pull request, con capturas y `entregas/dia-05/README.md`.
