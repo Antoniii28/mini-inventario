@@ -1,6 +1,6 @@
 # Pchifus · Evidencia Día 6
 
-> **Estado: LISTA.** Datos reales al 29/11/2026. PR #23 fusionado. Pendientes: rotar la contraseña de prueba (José) y subir la carpeta a Drive (Luis).
+> **Estado: EN REVISIÓN (PR #25).** Datos reales al 30/11/2026. PR #23 fusionado. Pendientes: revisión del PR #25 (José), confirmación de la rotación de la contraseña de prueba (José) y subida a Drive (Luis).
 
 | Campo | Valor |
 |---|---|
