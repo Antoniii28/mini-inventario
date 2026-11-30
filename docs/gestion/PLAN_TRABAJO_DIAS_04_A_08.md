@@ -1,11 +1,11 @@
 # Plan de trabajo · Días 1 a 10 (detalle de los Días 4 a 8)
 
-Actualizado: 2026-11-27 · Equipo Pchifus · Fuente de las instrucciones: [`docs/actividades-oficiales/`](../actividades-oficiales/README.md)
+Actualizado: 2026-11-30 · Equipo Pchifus · Fuente de las instrucciones: [`docs/actividades-oficiales/`](../actividades-oficiales/README.md)
 
 > Estados permitidos: Pendiente · En progreso · Bloqueado · En revisión · Completado.
 > Una tarea solo pasa a **Completado** cuando sus entregables se verificaron (archivos en `main`, PR fusionado y evidencia real).
 
-## 1. Control general de las 10 actividades (2026-11-27)
+## 1. Control general de las 10 actividades (2026-11-30)
 
 "Entregado" solo se marca cuando el responsable confirma que subió la carpeta a Drive. Un día solo está **Completado** con el PR fusionado, las evidencias reales y la entrega confirmada.
 
@@ -13,14 +13,18 @@ Actualizado: 2026-11-27 · Equipo Pchifus · Fuente de las instrucciones: [`docs
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Repositorio y entorno | Jose | Completado | Repositorio público, `CLAUDE.md`, colaborador, clon verificado | — | Clon de verificación | `entregas/dia-01/` (README y 3 capturas) | `docs/dia-01-*` · #1, #2 | Confirmada por Jose (16/11) |
 | 2 | Requisitos y diseño | Jose | Fusionado | 5 historias (#3 a #7), diseño y bitácora | Confirmar la entrega | — | `entregas/dia-02/README.md` | `dia-02-planeacion` · #8 | Por confirmar |
-| 3 | Primera versión de la web | Luis | Fusionado | App Express + Supabase, 7 pruebas unitarias | Confirmar la entrega (la conexión con Supabase se probó hasta el Día 4; nota 1) | `npm test` 7/7 | `entregas/dia-03/README.md` | `feature/dia-03-desarrollo` · #9 | Por confirmar |
-| 4 | Supabase, RLS e inicio de sesión | Jose | En revisión (listo para fusionar) | Tabla, RLS y 4 políticas; aislamiento en 4 cuentas; secretos; MCP limitado; registro con correo real confirmado (27/11); 3 capturas; bitácora | Aprobación de Luis en GitHub; fusión; Drive | `npm test` 13/13 · 27 comprobaciones en navegador · aislamiento en BD | `entregas/dia-04/` (README, evidencia y 3 capturas) | `dia-04-supabase` · #16 | No entregado |
-| 5 | Pruebas con Playwright | Luis | En revisión (cambios pedidos) | Capturas 1280 y 390, consola, problema móvil corregido, 4 pruebas, rojo → verde | `entregas/dia-05/README.md` con los 4 elementos; `webServer` sin `.env`; reporte HTML; conflicto en `.gitignore`; fusión; Drive | 4/4 Playwright (verificado 26/11, sin residuos) | `entregas/dia-05/` (bitácora, reporte, capturas, salidas) | `dia-05-pruebas` · #17 | No entregado |
-| 6 | CI con GitHub Actions | Luis (secretos: Jose) | Pendiente | Script de secretos listo y validado contra `.env` | 4 secretos (Jose), `ci.yml`, verde → rojo → verde, artefacto, bitácora | — | — | `dia-06-ci` · — | No entregado |
-| 7 | Skill y subagente | Luis | Pendiente | — | Todo; depende del Día 6 | — | — | `dia-07-skill` · — | No entregado |
-| 8 | MCP oficial y servidor propio | Jose | En progreso | Servidor FastMCP con 2 herramientas parametrizadas; 6 pruebas sin BD; MCP registrados; permisos efectivos del lector analizados (incluido lo heredado de `PUBLIC`) | Autorización y ejecución del SQL del lector, `DATABASE_URL`, prueba de solo lectura, comparación, inyección, bitácora, PR, Drive | 6/6 `unittest` sin BD | `entregas/dia-08/README.md` (borrador) | `dia-08-mcp` · — | No entregado |
-| 9 | Docker, Render y diagnóstico | Jose | En progreso | Materiales y guía en el repositorio; `Dockerfile` y `.dockerignore`; servidor en `0.0.0.0` y `PORT` (verificado sin Docker, puerto 10000); plugin oficial de Render revisado | `docker build`/`run` (falta memoria), PR, servicio Render Free, URL pública, MCP de Render, falla y reparación, bitácora, Drive | `npm test` 13/13 | — | `dia-09-render` · — | No entregado |
-| 10 | Incidente de principio a fin | Jose | Bloqueado | Materiales y guía en el repositorio; los dos reportes oficiales están bloqueados (web y BD); el caso de espacios en el SKU no se reproduce desde la web | Consultar al profesor qué incidente usar; necesita el Día 9 publicado | — | — | `dia-10-incidente` · — | No entregado |
+| 3 | Primera versión de la web | Luis | Fusionado | App Express + Supabase, 7 pruebas unitarias | Confirmar la entrega (la conexión con Supabase se probó hasta el Día 4; nota 1) | `npm test` 7/7 | `entregas/dia-03/README.md` | `feature/dia-03-desarrollo` · #9 | **Carpeta en Drive** (Jose confirmó el 29/11 que existe; el agente no revisó su contenido) |
+| 4 | Supabase, RLS e inicio de sesión | Jose | **Completado** | Todos los criterios oficiales; registro con correo real confirmado; 3 capturas | — | `npm test` 13/13 · 27 comprobaciones en navegador · aislamiento en BD | `entregas/dia-04/` | `dia-04-supabase` · #16 (`3524021`) | **Entregado** (confirmado por Jose el 27/11): [carpeta Día 4](https://drive.google.com/drive/folders/1-2oOgVLFxT0y6G4c3lKfQkGciYth_8_V) |
+| 5 | Pruebas con Playwright | Luis | **Completado**: código (PR #17, `2a4c370`) y bitácora (PR #22, `551b62e`, aprobado por Jose el 29/11; issue #18 cerrado) | 4 pruebas con limpieza; `webServer` sin `.env`; reporte HTML solo local (nunca se publica; ver Día 6 y PR #29); móvil corregido; falla `<`→`<=` **a mano** por Luis (1 failed) y revertida (4 passed); prompts reales | — | `npm test` 13/13 + Playwright 4/4 (27/11); CI del PR #22 en verde (29/11) | `entregas/dia-05/` | `dia-05-pruebas` · #17 · `docs/dia-05-bitacora` · #22 | **Entregado** (Jose confirmó el 29/11): [carpeta Día 5](https://drive.google.com/drive/folders/1mY7USfWQa6KEzj97YYmJODwF40sLzFFh) |
+| 6 | CI con GitHub Actions | Luis (secretos: Jose) | **Completado**: CI (PR #23, `b97bf66`), CI seguro (PR #29, `9feca84`) y cierre de la bitácora (PR #25, `6b0ddeb`, aprobado por Jose) | `ci.yml` en `pull_request` a `main` con `contents: read`, secretos solo en los pasos de Playwright y `--trace=off`; verde → rojo → verde; causa explicada por Luis. **Desde el PR #29:** en CI no se genera reporte HTML, trazas, capturas ni video; un paso revisa que el resultado no tenga credenciales y solo se publica `resultado-playwright-junit` (se eliminaron los 23 artefactos antiguos con el reporte HTML y la contraseña de `prueba2` se rotó dos veces) | — | CI seguro en verde en todos los PR desde el #29 | `entregas/dia-06/` | `dia-06-ci` · #23 · `fix/ci-reporte-seguro` · #29 · `docs/dia-06-cierre` · #25 | **Subido** (confirmado por Luis, 30/11): [carpeta Día 6](https://drive.google.com/drive/folders/1wJXucPumBVCk8-S-eG8b2NaeZ738iE5f) |
+| 7 | Skill y subagente | Luis | **Completado**: PR #26 (`c682e2c`, aprobado por Jose; antes de fusionar se integró `main` con el CI seguro) | Skill `pruebas-inventario` con las 6 reglas oficiales; subagente `revisor-pr` sin `Edit` ni `Write`; dos conversaciones limpias; comparación; 8 hallazgos atendidos; prueba con skill ejecutada en verde; `git status` limpio | — | CI seguro `46354758561`: `npm test` 19/19 · Playwright 6 passed | `entregas/dia-07/` | `dia-07-skill` · #26 | **Subido** (confirmado por Luis, 30/11): [carpeta Día 7](https://drive.google.com/drive/folders/1lS-rXPmUFCjxcmxUWONBjaTvN43-K124) |
+| 8 | MCP oficial y servidor propio | Jose | **Completado** (PR #21, `6359754`, aprobado por Luis el 29/11) | Rol lector con 3 mitigaciones; 2 capas de rechazo verificadas; `supabase-lectura` rechaza `prueba-escritura` (`25006`); 2 herramientas con datos reales; comparación; inyección sin escrituras; bitácora y evidencia | — | `npm test` 13/13 · Playwright 4/4 · `unittest` 7/7 | `entregas/dia-08/` (README y evidencia) | `dia-08-mcp` · #21 | **Subido** (confirmado por Jose, 30/11): [carpeta Día 8](https://drive.google.com/drive/folders/1Yp8HTDTuCS39GmT2XXyI5X6sedrNHK-K) |
+| 9 | Docker, Render y diagnóstico | Jose | **Completado**: #20 (`a8755f1`), falla #24 (`8a56438`, `build_failed`) y reparación #30 (`a0e52ec`, `live` 03:57 UTC) | Imagen local verificada; servicio Render Free en `main`; URL pública con inicio de sesión y captura; falla y diagnóstico con el MCP (`Dockerfile:17`, `Missing script: "no-existe"`); reparación desplegada y URL comprobada con captura | — (bitácora final en #31, `f6eaac2`) | `npm test` 19/19 · CI #30 `46347691016` · CI #31 `46350337773` | `entregas/dia-09/` | #20 · #24 · #30 · #31 | **Subido** (confirmado por Jose, 30/11): [carpeta Día 9](https://drive.google.com/drive/folders/1qp2ihFDLsyGir_Yu5k5X9hdlV-dHOrue) |
+| 10 | Incidente de principio a fin | Jose | **Completado**: #28 (`ba7ed4c`, aprobado por Luis) y verificado en producción | Hipótesis de Jose; reproducción en producción; issue #27 (cerrado); rojo → verde; `normalizeSku` y migración `sku_forma_canonica`; despliegue `live` 03:27 UTC; U+200B y U+00A0 rechazados en la URL pública y `23514` por la API; 0 residuos | — (bitácora final en #31, `f6eaac2`, con la reflexión confirmada por Jose) | `npm test` 19/19 · Playwright 5/5 · CI `46344505563` | `entregas/dia-10/` | #28 · #31 | **Subido** (confirmado por Jose, 30/11): [carpeta Día 10](https://drive.google.com/drive/folders/1cgU-eNT9UlspWCiXYhhy-LhQNThRXg-z) |
+
+**PR de documentación (30/11):**
+- [#31](https://github.com/Antoniii28/mini-inventario/pull/31), bitácoras y evidencias finales de los Días 9 y 10: aprobado por Luis y **fusionado** (`f6eaac2`).
+- [#19](https://github.com/Antoniii28/mini-inventario/pull/19), esta tabla y los documentos de gestión: **pendiente de la revisión y la fusión de Luis**.
 
 **Nota 1 (Día 3):** la descripción del PR #9 dice "Inicio de sesión probado" y "Registro de productos verificado en Supabase", pero no se corrigió antes de la fusión. Como el PR ya está cerrado, la fuente fiable es [`entregas/dia-03/README.md`](../../entregas/dia-03/README.md). La revisión de Jose lo dejó escrito: "Durante el Día 4 se verificará la conexión con Supabase".
 
@@ -40,6 +44,8 @@ Resueltos y retirados de esta tabla:
 - **D-1 y D-3:** decididas en `docs/requisitos.md` del PR #16.
 
 ## 3. Tareas
+
+> Plan original del 27/11, que se conserva como historial. El estado real de cada día está en la sección 1.
 
 | ID | Día | Actividad | Responsable | Rama | Depende de | Criterio de aceptación | Estado | Issue | PR |
 |---|---|---|---|---|---|---|---|---|---|
@@ -84,10 +90,14 @@ Si un bloqueo dura más de 2 horas, se marca "Bloqueado" con su causa y el respo
 
 | Día | Responsable de subirlo | Archivo índice | Estado de la subida |
 |---|---|---|---|
-| 4 | Jose | `entregas/dia-04/Pchifus_Evidencia_Dia_04.md` (completo en el PR #16) | No subido |
-| 5 | Luis | [`entregas/dia-05/Pchifus_Evidencia_Dia_05.md`](../../entregas/dia-05/Pchifus_Evidencia_Dia_05.md) | No subido |
-| 6 | Luis | [`entregas/dia-06/Pchifus_Evidencia_Dia_06.md`](../../entregas/dia-06/Pchifus_Evidencia_Dia_06.md) | No subido |
-| 7 | Luis | [`entregas/dia-07/Pchifus_Evidencia_Dia_07.md`](../../entregas/dia-07/Pchifus_Evidencia_Dia_07.md) | No subido |
-| 8 | Jose | [`entregas/dia-08/Pchifus_Evidencia_Dia_08.md`](../../entregas/dia-08/Pchifus_Evidencia_Dia_08.md) | No subido |
+| 4 | Jose | `entregas/dia-04/Pchifus_Evidencia_Dia_04.md` | **Subido** (confirmado por Jose, 27/11): [Dia 4 - Mini Inventario](https://drive.google.com/drive/folders/1-2oOgVLFxT0y6G4c3lKfQkGciYth_8_V) |
+| 5 | Luis | [`entregas/dia-05/Pchifus_Evidencia_Dia_05.md`](../../entregas/dia-05/Pchifus_Evidencia_Dia_05.md) | **Subido** (confirmado por Jose, 29/11): [carpeta Día 5](https://drive.google.com/drive/folders/1mY7USfWQa6KEzj97YYmJODwF40sLzFFh) |
+| 6 | Luis | [`entregas/dia-06/Pchifus_Evidencia_Dia_06.md`](../../entregas/dia-06/Pchifus_Evidencia_Dia_06.md) | **Subido** (confirmado por Luis, 30/11): [carpeta Día 6](https://drive.google.com/drive/folders/1wJXucPumBVCk8-S-eG8b2NaeZ738iE5f) |
+| 7 | Luis | [`entregas/dia-07/Pchifus_Evidencia_Dia_07.md`](../../entregas/dia-07/Pchifus_Evidencia_Dia_07.md) | **Subido** (confirmado por Luis, 30/11): [carpeta Día 7](https://drive.google.com/drive/folders/1lS-rXPmUFCjxcmxUWONBjaTvN43-K124) |
+| 8 | Jose | [`entregas/dia-08/Pchifus_Evidencia_Dia_08.md`](../../entregas/dia-08/Pchifus_Evidencia_Dia_08.md) | **Subido** (confirmado por Jose, 30/11): [carpeta Día 8](https://drive.google.com/drive/folders/1Yp8HTDTuCS39GmT2XXyI5X6sedrNHK-K) |
+| 9 | Jose | [`entregas/dia-09/README.md`](../../entregas/dia-09/README.md) | **Subido** (confirmado por Jose, 30/11): [carpeta Día 9](https://drive.google.com/drive/folders/1qp2ihFDLsyGir_Yu5k5X9hdlV-dHOrue) |
+| 10 | Jose | [`entregas/dia-10/README.md`](../../entregas/dia-10/README.md) | **Subido** (confirmado por Jose, 30/11): [carpeta Día 10](https://drive.google.com/drive/folders/1cgU-eNT9UlspWCiXYhhy-LhQNThRXg-z) |
 
 "Subido" solo se marca cuando el responsable confirma que subió la carpeta.
+
+**Carpeta oficial del equipo en Drive** (para todas las entregas): [Equipo-PChifus](https://drive.google.com/drive/folders/1J9en4MIlL_VQNVOLTgt5q7tbEHxnMAC7). Cada día va en su propia subcarpeta, como la del Día 4.

@@ -1,15 +1,15 @@
 # Pchifus · Evidencia Día 5
 
-> **Estado: LISTA PARA REVISIÓN.** Datos reales al 27/11/2026. Falta la revisión de José del PR de la bitácora (issue #18) y la subida a Drive.
+> **Estado: ENTREGADO** (Jose confirmó la subida a Drive el 29/11/2026). Datos reales al 27/11/2026. La bitácora (PR #22) la aprobó Jose el 29/11 y se fusionó en `main` (`551b62e`); el issue #18 se cerró. La carpeta se subió a Drive.
 
 | Campo | Valor |
 |---|---|
 | Actividad | Día 5 · Prueba tu app con los ojos del agente |
 | Responsable real (hace y sube la entrega) | Luis Angel Osorio Galicia (`dosientos77-web`) |
 | Issue | [#11](https://github.com/Antoniii28/mini-inventario/issues/11) · bitácora: [#18](https://github.com/Antoniii28/mini-inventario/issues/18) |
-| Pull Request | Código: [#17](https://github.com/Antoniii28/mini-inventario/pull/17) (fusionado, `2a4c370`) · Bitácora: PR de la rama `docs/dia-05-bitacora` |
+| Pull Request | Código: [#17](https://github.com/Antoniii28/mini-inventario/pull/17) (fusionado, `2a4c370`) · Bitácora: [#22](https://github.com/Antoniii28/mini-inventario/pull/22) (fusionado, `551b62e`) |
 | Bitácora | [`entregas/dia-05/README.md`](README.md) |
-| Subido a Google Drive | ☐ No. Lo marca el responsable **solo después** de subirlo |
+| Subido a Google Drive | ☑ Sí. Lo subió Jose el 29/11/2026, en la [carpeta Día 5](https://drive.google.com/drive/folders/1mY7USfWQa6KEzj97YYmJODwF40sLzFFh) (dentro de [Equipo-PChifus](https://drive.google.com/drive/folders/1J9en4MIlL_VQNVOLTgt5q7tbEHxnMAC7)) |
 
 ## Qué pide el profesor (texto oficial)
 Enlace al pull request, con capturas y `entregas/dia-05/README.md`.
@@ -36,6 +36,6 @@ La bitácora debe incluir:
 
 ## Verificación final
 - [x] El PR del código (#17) está fusionado en `main` y el enlace funciona.
-- [ ] El PR de la bitácora (issue #18) está revisado por José y fusionado.
+- [x] El PR de la bitácora (#22, issue #18) está revisado por José y fusionado (29/11, CI en verde).
 - [x] Ningún archivo o captura muestra contraseñas, tokens, `.env` ni cadenas de conexión (revisado en los `.txt` nuevos).
 - [x] Todo lo descrito ocurrió realmente y lo hizo el responsable indicado.
