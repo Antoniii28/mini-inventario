@@ -1,0 +1,15 @@
+# Día 10 · Pruebas DESPUÉS de la corrección (web: normalizeSku · base: productos_sku_canonico_check aplicada 20261130015320)
+# Fecha: 2026-11-30T01:54:24Z · usuario de prueba prueba2 · --trace=off
+
+$ npm test
+# tests 19
+# pass 19
+# fail 0
+
+$ npx playwright test --trace=off
+  ✓  1 tests\existencias-bajas.spec.mjs:4:1 › Día 5 - Alerta de existencias bajas (5.8s)
+  ✓  2 tests\login.spec.mjs:3:1 › Día 5 - Inicio de sesión correcto (1.8s)
+  ✓  3 tests\password-incorrecta.spec.mjs:3:1 › Día 5 - Contraseña incorrecta (2.0s)
+  ✓  4 tests\registrar-producto.spec.mjs:4:1 › Día 5 - Registrar producto (2.8s)
+  ✓  5 tests\sku-duplicado-invisible.spec.mjs:11:1 › Día 10 - Un SKU que se ve igual a uno existente se rechaza (4.3s)
+  5 passed (20.2s)

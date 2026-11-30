@@ -1,0 +1,16 @@
+# Día 10 · Restricción en la base (migración aprobada por Jose el 30/11/2026)
+
+## Antes de aplicar (Supabase, solo lectura)
+Filas que incumplen la regla: 0 de 7 · duplicados actuales: 0 → no hubo que modificar datos.
+Regla probada en solo lectura con 11 ejemplos: acepta 'ARR-001', 'ARR 001', 'CAFÉ-Ñ1'; rechaza ancho cero, NBSP, BOM, tabulador, doble espacio, espacio final, ancho completo y guion suave.
+
+## Aplicación
+apply_migration (MCP de Supabase) → success · list_migrations → 20261130015320 sku_forma_canonica
+pg_constraint: productos_sku_canonico_check · convalidated = true
+Puntos de código guardados (verificados): clase 1 = U+00AD U+180E U+200B-U+200F U+202A-U+202E U+2060-U+2064 U+FEFF;
+clase 2 = \t \n \v \f \r \u0085 U+00A0 U+1680 U+2000-U+200A U+2028 U+2029 U+202F U+205F U+3000 (idéntica al archivo de la migración).
+
+## La base rechaza por sí sola (inserción directa por la API con la sesión de prueba2, sin pasar por la web) · 2026-11-30 01:5x UTC
+ancho cero: guardado=false código=23514 new row for relation "productos" violates check constraint "productos_sku_canonico_check" borrado=0
+NBSP: guardado=false código=23514 new row for relation "productos" violates check constraint "productos_sku_canonico_check" borrado=0
+canónico (control): guardado=true código=null  borrado=1
