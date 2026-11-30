@@ -1,0 +1,35 @@
+# Día 10 · Reproducción en PRODUCCIÓN (https://mini-inventario-j806.onrender.com), solo por la interfaz, usuario de prueba prueba2
+# Script: Playwright (Edge) · 2026-11-30 01:47 UTC · todo lo creado (prefijo D10-) se borró por SKU exacto
+
+Sesión: pchifus.prueba2@example.com · filas iniciales: 2 · 2026-11-30T01:47:44.343Z
+R1-A registrar cantidad -5 → guardado=false · mensajes=["La cantidad debe ser un número entero mayor o igual a 0"]
+R1-B editar a -5 (base guardada=true) → fila: ["D10 edicion","D10-EDIT-93DA3275","3","1","En orden","Editar"] · alertas=["La cantidad debe ser un número entero mayor o igual a 0"]
+R2 original guardado=true
+R2 mismo SKU exacto → guardado=false · ["Ya tienes un producto con ese SKU"]
+R2 mismo SKU en minúsculas → guardado=false · ["Ya tienes un producto con ese SKU"]
+R2 mismo SKU con espacios en los extremos → guardado=false · ["Ya tienes un producto con ese SKU"]
+R2 variante espacio normal "D10 ESP 93DA3275" → guardado=true
+R2 variante NBSP "D10<U+00A0>ESP<U+00A0>93DA3275" (se ve igual que la anterior) → guardado=true · []
+R2 variante ancho cero "D10-DUP-93DA3275<U+200B>" (se ve igual que D10-DUP-93DA3275) → guardado=true · []
+BD (sesión prueba2, RLS) filas D10*: 5 → "D10-EDIT-93DA3275", "D10-DUP-93DA3275", "D10 ESP 93DA3275", "D10<U+00A0>ESP<U+00A0>93DA3275", "D10-DUP-93DA3275<U+200B>" · error=null
+Limpieza: creados=5 eliminados=5 errores=[]
+Residuos D10* tras limpieza: 0
+
+## Logs de Supabase (edge_logs, MCP en solo lectura) · 01:47–01:50 UTC · POST/DELETE a /rest/v1/productos
+01:47:46 POST 201  (D10-EDIT, base para editar)
+01:47:49 POST 201  (D10-DUP original)
+01:47:51 POST 409  (mismo SKU exacto → rechazado por el índice único)
+01:47:52 POST 409  (mismo SKU en minúsculas → rechazado)
+01:47:53 POST 409  (mismo SKU con espacios en los extremos; la web los recorta → rechazado)
+01:47:55 POST 201  (D10 ESP con espacios normales)
+01:47:56 POST 201  (D10 ESP con NBSP U+00A0 → GUARDADO: duplicado visual)
+01:47:58 POST 201  (D10-DUP + U+200B → GUARDADO: duplicado visual)
+01:47:59–01:48:00 DELETE 200 ×5 (limpieza)
+Nota: los intentos con cantidad -5 (registro y edición) NO generaron ninguna petición: la web los bloqueó antes.
+
+## Logs de Render (MCP) · 01:46:30–01:49 UTC
+01:47:29 "Mini Inventario escuchando en http://0.0.0.0:10000" (el servicio despertó). Sin errores: el servidor solo sirve archivos estáticos; los datos van del navegador a Supabase.
+
+## Datos (Supabase, solo lectura) antes de investigar
+productos: 7 filas · cantidad/minimo negativos: 0 · SKU duplicados (lower): 0 · SKU con espacios o invisibles: 0
+Restricciones vigentes: CHECK (cantidad >= 0), CHECK (minimo >= 0), CHECK (length(trim(sku)) > 0), UNIQUE INDEX (user_id, lower(sku))

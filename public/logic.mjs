@@ -5,11 +5,18 @@ export function parseNonnegativeInteger(value, label) {
   if (!Number.isSafeInteger(result) || result > 2147483647) throw new Error(`${label} supera el límite permitido`);
   return result;
 }
+// Caracteres invisibles de formato (guion suave, ancho cero, marcas de dirección, BOM…) que trim() no quita.
+const INVISIBLES = /[­᠎​-‏‪-‮⁠-⁤﻿]/g;
+// Forma canónica del SKU (issue #27): NFKC, sin invisibles, cualquier espacio Unicode → un espacio normal, sin extremos.
+// La base de datos exige esta misma forma con la restricción productos_sku_canonico_check.
+export function normalizeSku(value) {
+  return String(value ?? '').normalize('NFKC').replace(INVISIBLES, '').replace(/\s+/g, ' ').trim();
+}
 export function validateProduct(input) {
   const result = {};
   const errors = {};
   for (const field of ['nombre', 'sku']) {
-    const value = String(input[field] ?? '').trim();
+    const value = field === 'sku' ? normalizeSku(input[field]) : String(input[field] ?? '').trim();
     if (!value) errors[field] = `${field === 'nombre' ? 'El nombre' : 'El SKU'} es obligatorio`;
     else result[field] = value;
   }
