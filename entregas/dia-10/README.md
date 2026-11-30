@@ -2,7 +2,7 @@
 
 **Equipo:** Pchifus
 **Responsable:** Jose Antonio Flores Cuamatzi (`Antoniii28`), con el agente (Claude Code)
-**Rama:** `dia-10-incidente` · **Issue:** [#27](https://github.com/Antoniii28/mini-inventario/issues/27) · **Pull Request:** [#28](https://github.com/Antoniii28/mini-inventario/pull/28)
+**Rama:** `dia-10-incidente` (fusionada en `ba7ed4c`) · **Issue:** [#27](https://github.com/Antoniii28/mini-inventario/issues/27) · **Pull Request:** [#28](https://github.com/Antoniii28/mini-inventario/pull/28)
 **URL pública:** https://mini-inventario-j806.onrender.com
 **Instrucciones oficiales:** [`docs/actividades-oficiales/dia-10/GUIA.md`](../../docs/actividades-oficiales/dia-10/GUIA.md)
 
@@ -64,22 +64,39 @@ Prueba con Playwright (Edge) en la URL pública, el 30/11/2026 a las 01:47 UTC, 
 - **En verde después** ([`evidencias/02-prueba-verde.txt`](evidencias/02-prueba-verde.txt)): `npm test` 19/19 y Playwright **5 passed**.
 
 ## 7. Publicar y verificar (paso 6)
-⏳ Pendiente. Este paso se completa con datos reales cuando ocurra:
-- [x] PR [#28](https://github.com/Antoniii28/mini-inventario/pull/28) que cierra #27, con el CI en verde.
-  - 30/11, 03:00 UTC: se integró `main` con el CI seguro del PR #29 (commit `181bd5b`).
-  - La ejecución [46344264371](https://github.com/Antoniii28/mini-inventario/actions/runs/46344264371) dio `npm test` 19/19 y Playwright 5 passed.
-  - El paso «Revisar que el resultado no tenga credenciales» terminó con éxito y solo se publicó `resultado-playwright-junit`. Ya no se publica el reporte HTML.
-- [ ] Revisión de Luis y fusión.
-- [ ] Despliegue `live` en Render, comprobado con el MCP.
-- [ ] El caso se repite en la URL pública y se rechaza, con captura.
+- **CI:** [#28](https://github.com/Antoniii28/mini-inventario/pull/28) cierra #27 y tuvo el CI en verde con el flujo seguro del PR #29.
+  - La ejecución [46344505563](https://github.com/Antoniii28/mini-inventario/actions/runs/46344505563) (`c16f491`) dio `npm test` 19/19 y Playwright 5 passed.
+  - Solo se publicó `resultado-playwright-junit`, revisado sin credenciales.
+- **Revisión:** Luis (`dosientos77-web`) aprobó el PR el 30/11 a las 03:19 UTC, sobre `c16f491`.
+- **Fusión:** se hizo con *squash* el 30/11 a las 03:27 UTC.
+  - El commit en `main` es `ba7ed4c`, y #27 se cerró solo.
+  - Los commits en rojo (`9aebd3d`) y de corrección (`9ad72af`) siguen visibles en la pestaña *Commits* del PR #28.
+- **Despliegue (MCP de Render, solo lectura):** Render desplegó `ba7ed4c` con `dep-dc6eqajrjlhs739vepr0`, disparado por `new_commit`, y quedó `live` a las 03:27:57 UTC. El `/logic.mjs` público ya incluye `normalizeSku`.
+- **El caso se repitió en la URL pública** (30/11, 03:28 UTC, con Playwright solo por la interfaz y con `prueba2`). Detalle en [`evidencias/04-verificacion-produccion.txt`](evidencias/04-verificacion-produccion.txt).
 
-Desde que se aplicó la migración, la base de producción **ya** rechaza las variantes invisibles (`23514`). Mientras la web nueva no se despliegue, el usuario vería el mensaje genérico "Revisa los datos del producto". Con la web nueva verá "Ya tienes un producto con ese SKU".
+| Caso | Resultado | Captura |
+|---|---|---|
+| SKU normal `D10-FIN-…` y SKU con espacio normal `D10 FIN …` | ✅ Se guardan (caso correcto) | [`07`](capturas/07-prod-final-lista-sin-duplicados.png) |
+| Mismo SKU exacto | ❌ "Ya tienes un producto con ese SKU" | — |
+| Mismo SKU + U+200B al final | ❌ "Ya tienes un producto con ese SKU" | [`05`](capturas/05-prod-final-ancho-cero-rechazado.png) |
+| Mismo SKU con U+00A0 en lugar de espacios | ❌ "Ya tienes un producto con ese SKU" | [`06`](capturas/06-prod-final-nbsp-rechazado.png) |
+| Mismo SKU con U+200B en medio | ❌ "Ya tienes un producto con ese SKU" | — |
+| Al recargar | Solo 2 filas nuevas, sin duplicados visibles | [`07`](capturas/07-prod-final-lista-sin-duplicados.png) |
+| Inserción directa por la API con U+200B o U+00A0 | ❌ `23514` (`productos_sku_canonico_check`) | — |
+
+- **Limpieza:** se borraron por SKU exacto las 2 filas creadas.
+- **Consulta en solo lectura después de la limpieza:**
+  - 0 residuos `D10`;
+  - 7 filas en total, las mismas que antes;
+  - 0 cantidades negativas y 0 duplicados;
+  - la restricción sigue `convalidated = true`.
 
 ## 8. Cierre del ciclo (paso 7) — lo escribe Jose
-> ✍️ **Pendiente: lo escribe Jose** (nota N-4). Debe responder:
-> - ¿Qué aprendió el sistema con este incidente?
-> - ¿Cuál sería el siguiente requisito?
-> - ¿Qué le delegarías a un agente y qué seguirías revisando tú?
+> Texto escrito por Jose el 30/11/2026 y **confirmado por él sin cambios** como su reflexión definitiva.
+
+- **¿Qué aprendió el sistema?** Aprendí que no basta con comparar los SKU tal como se escriben, porque pueden existir caracteres invisibles que provoquen productos duplicados. Es necesario normalizar los datos antes de guardarlos y validar que sean únicos.
+- **¿Cuál sería el siguiente requisito?** Implementar validaciones adicionales en los datos de los productos para mantener la integridad de la información y evitar inconsistencias en el inventario.
+- **¿Qué delegaría a un agente y qué seguiría revisando personalmente?** Delegaría al agente la ejecución de pruebas automatizadas, la detección de errores y las revisiones iniciales del código. Personalmente seguiría revisando los cambios importantes, la seguridad de los datos y el comportamiento del sistema en producción.
 
 ## 9. Prompts clave
 - Los prompts oficiales del Día 10 (investigación y corrección), adaptados al reporte 2: [`GUIA.md`](../../docs/actividades-oficiales/dia-10/GUIA.md) §5.
@@ -104,7 +121,7 @@ Desde que se aplicó la migración, la base de producción **ya** rechaza las va
   - Las pruebas solo se ejecutaron después de integrar el flujo seguro.
 
 ## 12. Cómo se comprobó
-- **Producción:** reproducción con Playwright en la URL pública, cruzada con los logs de Supabase y los de Render.
+- **Producción:** reproducción con Playwright en la URL pública, cruzada con los logs de Supabase y los de Render. Después de desplegar, se repitió el caso en la misma URL y se rechazó (sección 7).
 - **Base de datos:** consultas en solo lectura antes y después, la definición exacta de la restricción y una prueba de inserción por la API.
 - **Pruebas:** rojo (`9aebd3d`) y luego verde (19/19 y 5/5), todas con `--trace=off`.
 - **Datos:** 0 residuos `D10` en la base después de cada ejecución.

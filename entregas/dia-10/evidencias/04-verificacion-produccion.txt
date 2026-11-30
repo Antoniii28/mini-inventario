@@ -1,0 +1,21 @@
+Día 10 · Verificación final en PRODUCCIÓN después de fusionar el PR #28
+PR #28 aprobado por Luis (dosientos77-web) sobre c16f491 · CI 46344505563 en verde · squash → main ba7ed4cfce46c5e3cf832255d810167d6f60b6cc (2026-11-30T03:27:36Z) · issue #27 cerrado
+Render (MCP, solo lectura): deploy dep-dc6eqajrjlhs739vepr0 de ba7ed4c, trigger new_commit, live a las 03:27:57Z
+URL: https://mini-inventario-j806.onrender.com · Playwright (Edge) solo por la interfaz · usuario de prueba prueba2
+SKU únicos D10-FIN-<id>; borrados al final por SKU exacto. <U+XXXX> marca el carácter invisible enviado.
+Supabase (solo lectura, después): residuos D10* = 0 · filas totales 7 · cantidades negativas 0 · duplicados (user_id, lower(sku)) 0 · productos_sku_canonico_check convalidated = true
+----------------------------------------------------------------------
+Fecha: 2026-11-30T03:28:33.706Z · /logic.mjs publicado contiene normalizeSku: true
+Inicio de sesión: pchifus.prueba2@example.com · filas iniciales: 2
+SKU normal (caso correcto) "D10-FIN-B638B6A9" → guardado=true · mensajes=[]
+SKU con espacio normal (caso correcto) "D10 FIN B638B6A9" → guardado=true · mensajes=[]
+Mismo SKU exacto "D10-FIN-B638B6A9" → guardado=false · mensajes=["Ya tienes un producto con ese SKU"]
+Mismo SKU + U+200B al final "D10-FIN-B638B6A9<U+200B>" → guardado=false · mensajes=["Ya tienes un producto con ese SKU"]
+Mismo SKU con U+00A0 en lugar de espacios "D10<U+00A0>FIN<U+00A0>B638B6A9" → guardado=false · mensajes=["Ya tienes un producto con ese SKU"]
+Mismo SKU con U+200B en medio "D10-<U+200B>FIN-B638B6A9" → guardado=false · mensajes=["Ya tienes un producto con ese SKU"]
+Tras recargar: filas=4 (iniciales 2 + 2 esperadas)
+BD (sesión prueba2, RLS) filas D10*: 2 → "D10-FIN-B638B6A9", "D10 FIN B638B6A9" · error=null
+API U+200B: guardado=false código=23514 borrado=0
+API U+00A0: guardado=false código=23514 borrado=0
+Limpieza por SKU exacto: intentados=5 eliminados=2 errores=[]
+Residuos D10* tras limpieza: 0
