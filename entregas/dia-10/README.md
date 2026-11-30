@@ -92,7 +92,7 @@ Prueba con Playwright (Edge) en la URL pública, el 30/11/2026 a las 01:47 UTC, 
   - la restricción sigue `convalidated = true`.
 
 ## 8. Cierre del ciclo (paso 7) — lo escribe Jose
-> ⚠️ **BORRADOR PENDIENTE DE VALIDACIÓN DE JOSE.** Jose redactó este texto el 30/11/2026 como borrador. Todavía no lo confirma como su reflexión definitiva. Cuando lo valide (o lo corrija), se quita este aviso.
+> Texto escrito por Jose el 30/11/2026 y **confirmado por él sin cambios** como su reflexión definitiva.
 
 - **¿Qué aprendió el sistema?** Aprendí que no basta con comparar los SKU tal como se escriben, porque pueden existir caracteres invisibles que provoquen productos duplicados. Es necesario normalizar los datos antes de guardarlos y validar que sean únicos.
 - **¿Cuál sería el siguiente requisito?** Implementar validaciones adicionales en los datos de los productos para mantener la integridad de la información y evitar inconsistencias en el inventario.
