@@ -2,11 +2,14 @@
 
 **Equipo:** Pchifus  
 **Responsable:** Jose Antonio Flores Cuamatzi (`Antoniii28`)  
-**Ramas y PR:** `dia-09-render` → [#20](https://github.com/Antoniii28/mini-inventario/pull/20) (`a8755f1`) · falla `demo/dia-09-falla` → [#24](https://github.com/Antoniii28/mini-inventario/pull/24) (`8a56438`) · reparación `fix/dia-09-reparacion-render` → [#30](https://github.com/Antoniii28/mini-inventario/pull/30)  
+**Ramas y PR:** `dia-09-render` → [#20](https://github.com/Antoniii28/mini-inventario/pull/20) (`a8755f1`) · falla `demo/dia-09-falla` → [#24](https://github.com/Antoniii28/mini-inventario/pull/24) (`8a56438`) · reparación `fix/dia-09-reparacion-render` → [#30](https://github.com/Antoniii28/mini-inventario/pull/30) (`a0e52ec`)  
 **URL pública:** https://mini-inventario-j806.onrender.com  
 **Instrucciones oficiales:** [`docs/actividades-oficiales/dia-09/GUIA.md`](../../docs/actividades-oficiales/dia-09/GUIA.md)
 
-> Las secciones con ⏳ se completan solo con resultados reales.
+> **Estado:** ciclo completo.
+> - Falla controlada: `8a56438` dio `build_failed`.
+> - Reparación: `a0e52ec` quedó `live` y la URL pública se comprobó.
+> - Solo falta la captura del panel *Environment*, que toma Jose.
 
 ## Objetivo
 "Hoy empaquetas tu aplicación, la publicas en Render con una URL real y usas el MCP de Render para leer una falla como lo harías en producción." (actividad oficial)
@@ -89,7 +92,18 @@
   - El `Dockerfile` vuelve a ser idéntico al de `a8755f1`, que Render ya había desplegado con éxito.
   - `npm test` dio 19/19 en local.
   - El CI ([46347691016](https://github.com/Antoniii28/mini-inventario/actions/runs/46347691016)) quedó en verde.
-- ⏳ Pendiente: revisión de Luis, fusión, despliegue `live` desde `main` y comprobación en la URL pública (inicio de sesión y captura).
+- Luis aprobó el PR sobre `5e65569` (03:55 UTC). Se fusionó con *squash* como `a0e52ec` (03:57:04 UTC).
+- **Render**, consultado con el MCP en solo lectura:
+  - Tomó el commit solo, por *On Commit* (`deploy_started`, `trigger newCommit=a0e52ec`).
+  - La construcción terminó con `succeeded` en 6 pasos (`[1/6]` a `[6/6]`). El paso de la falla ya no aparece.
+  - El log muestra "Mini Inventario escuchando en http://0.0.0.0:10000" y "Your service is live" (03:57:28 UTC).
+- **URL pública** (03:57:50 UTC):
+  - `/`, `/config.js` y `/logic.mjs` responden 200.
+  - `/config.js` solo expone la URL y la llave publishable.
+  - `/.env` y `/server.js` responden 404.
+  - Con `prueba2` se inicia sesión y la tabla muestra solo sus 2 productos. Captura en [`capturas/04-render-restaurado.png`](capturas/04-render-restaurado.png).
+- **El despliegue final usa el código reparado:** el commit desplegado es `a0e52ec` y su construcción ya no tiene el paso `npm run no-existe`.
+- **Evidencia:** [`evidencias/render-restauracion.txt`](evidencias/render-restauracion.txt).
 
 ## Prompts clave
 - **Prompt oficial del diagnóstico**, usado tal cual: «Usa el MCP de Render para listar el último despliegue de mi servicio y leer sus logs. Explícame la causa exacta de la falla y qué línea la provocó. No cambies variables ni lances despliegues sin preguntarme.»
@@ -111,11 +125,10 @@
 ## Cómo se comprobó
 - **Falla:** el estado del despliegue (`build_failed`) y los eventos y el log literal de Render, todos consultados con el MCP y no supuestos.
 - **Servicio durante la falla:** la URL pública se comprobó con peticiones HTTP.
-- **Reparación:** ⏳ se comprueba con el nuevo despliegue `live`, el commit desplegado y el inicio de sesión en la URL pública.
+- **Reparación:** se comprobó con el despliegue `live` de `a0e52ec`, visto en eventos y logs del MCP, con peticiones HTTP a la URL pública y con el inicio de sesión real con Playwright.
 
 ## Pendiente
-1. ⏳ Revisión de Luis y fusión del PR #30; despliegue `live` y URL comprobada.
-2. ⏳ **Captura que debe tomar Jose:** el panel de Render → *Environment* con los valores **ocultos**, donde solo se lean los nombres `SUPABASE_URL` y `SUPABASE_KEY`.
+1. ⏳ **Captura que debe tomar Jose:** el panel de Render → *Environment* con los valores **ocultos**, donde solo se lean los nombres `SUPABASE_URL` y `SUPABASE_KEY`.
    - Se guarda como `capturas/03-render-environment.png`.
    - La pide la evidencia «las llaves están en el panel».
-3. ⏳ Jose agrega la URL pública en *Authentication → URL Configuration* de Supabase (*Redirect URLs*). Así los correos de confirmación pueden volver a Render. Es la nota N-4, no oficial.
+2. ⏳ Jose agrega la URL pública en *Authentication → URL Configuration* de Supabase (*Redirect URLs*). Así los correos de confirmación pueden volver a Render. Es la nota N-4, no oficial.

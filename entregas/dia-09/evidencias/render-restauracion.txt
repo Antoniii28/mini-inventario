@@ -1,0 +1,40 @@
+Día 9 · Reparación y verificación del despliegue en Render (paso 5 oficial)
+Servicio: mini-inventario (srv-dc5291l6e07s739512dg) · rama main · Auto-Deploy On Commit · Docker
+Consultado con el MCP de Render (solo lectura: list_deploys, get_deploy, list_events, list_logs). No se lanzaron despliegues manuales ni se cambiaron variables.
+
+1) Reparación
+   PR #30 (fix/dia-09-reparacion-render): quita solo las dos líneas de la falla controlada del PR #24.
+   El Dockerfile resultante es idéntico al de a8755f1 (ya desplegado con éxito antes).
+   npm test 19/19 en local · CI 46347691016 en verde (flujo seguro del PR #29: solo JUnit revisado).
+   Aprobado por Luis (dosientos77-web) sobre 5e65569 a las 2026-11-30T03:55:39Z.
+   Fusionado (squash) a las 2026-11-30T03:57:04Z → main a0e52ec83d531e4bb6735a6fdd9701ff98b4dbd5.
+
+2) Lo que hizo Render (eventos)
+   03:57:06Z deploy_started   dep-dc6f84i9lscs738e06pg  trigger newCommit=a0e52ec (manual=false)
+   03:57:06Z build_started    bld-dc6f84i9lscs738e0770
+   03:57:16Z build_ended      buildStatus=succeeded
+   03:57:28Z deploy_ended     deployStatus=succeeded
+
+3) Log (extracto literal, list_logs)
+   ==> Checking out commit a0e52ec83d531e4bb6735a6fdd9701ff98b4dbd5 in branch main
+   #6 [1/6] FROM docker.io/library/node:22.23.5-alpine@sha256:1314fb30…
+   #9 [4/6] RUN npm ci --omit=dev && npm cache clean --force
+   #12 [6/6] COPY public ./public
+   #14 exporting to image · exporting layers done
+   Mini Inventario escuchando en http://0.0.0.0:10000
+   ==> Your service is live 🎉
+   (6 pasos en lugar de 7: el paso "RUN npm run no-existe" ya no existe.)
+
+4) Verificación de la URL pública (2026-11-30T03:57:50Z)
+   GET /           200
+   GET /config.js  200 · solo SUPABASE_URL y SUPABASE_KEY (publishable); 0 coincidencias de sb_secret, service_role o TEST_
+   GET /logic.mjs  200 · contiene normalizeSku (el código del Día 10 sigue publicado)
+   GET /.env       404
+   GET /server.js  404
+   Inicio de sesión con Playwright (Edge) y el usuario de prueba prueba2: OK; la tabla muestra solo sus 2 productos
+   (Arroz ARR-001 y Tortillas TOR-001). Captura: capturas/04-render-restaurado.png
+
+5) Resumen del ciclo
+   a0e52ec live  ←  reparación (#30)
+   8a56438 build_failed (Dockerfile:17, npm error Missing script: "no-existe")  ←  falla controlada (#24)
+   ba7ed4c live (siguió sirviendo durante la falla)
