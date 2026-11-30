@@ -7,7 +7,7 @@
 | Actividad | Día 6 · Automatiza las pruebas con GitHub Actions |
 | Responsable real (hace y sube la entrega) | Luis Angel Osorio Galicia (`dosientos77-web`) |
 | Issue | [#12](https://github.com/Antoniii28/mini-inventario/issues/12) |
-| Pull Request | [#23](https://github.com/Antoniii28/mini-inventario/pull/23) |
+| Pull Request | [#23](https://github.com/Antoniii28/mini-inventario/pull/23) (fusionado) · cierre de la bitácora: [#25](https://github.com/Antoniii28/mini-inventario/pull/25) |
 | Bitácora | [`entregas/dia-06/README.md`](README.md) |
 | Subido a Google Drive | ☐ No. Lo marca el responsable **solo después** de subirlo |
 
@@ -27,6 +27,7 @@ La bitácora debe incluir:
 - [x] Captura del mismo PR en rojo: `capturas/02-rojo.png` y `02-rojo-run.png`
 - [x] Captura del mismo PR en verde otra vez: `capturas/03-verde.png` y `03-verde-run.png`
 - [x] Registros de `gh` (`evidencias/ci-1-verde.txt`, `ci-2-rojo.txt` y `ci-3-verde.txt`) y el reporte final (`reporte-playwright/index.html`)
+- [x] Comprobación de que se eliminó el artefacto con la traza: `evidencias/artefacto-eliminado.txt`
 
 ## Revisión contra la rúbrica oficial (antes de subir)
 - [x] **Flujo de CI** (25 pts): `pull_request` hacia `main`, `ubuntu-latest`, Node 22, `npm ci`, Chromium, pruebas y artefacto.

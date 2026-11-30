@@ -6,7 +6,7 @@
 **Fecha de trabajo:** 27 de noviembre de 2026
 **Rama:** `dia-06-ci`
 **Issue:** [#12](https://github.com/Antoniii28/mini-inventario/issues/12)
-**Pull Request:** [#23](https://github.com/Antoniii28/mini-inventario/pull/23)
+**Pull Request:** [#23](https://github.com/Antoniii28/mini-inventario/pull/23) (CI y demostración, fusionado) · cierre de la bitácora: [#25](https://github.com/Antoniii28/mini-inventario/pull/25)
 
 ---
 
@@ -98,7 +98,7 @@ Texto escrito por Luis el 29/11/2026, copiado sin cambios:
 El agente configuró que se subiera `playwright-report/` completo como artefacto, sin considerar que `playwright.config.mjs` tiene `trace: 'retain-on-failure'`. En la ejecución roja, la traza de la prueba fallida grabó las peticiones de red, y con ellas **`TEST_PASSWORD` en texto plano**, además del correo y la llave publishable. El repositorio es público, así que cualquier usuario con sesión en GitHub podía descargar ese artefacto.
 - **Cómo se detectó:** el agente notó que el artefacto rojo pesaba 1 MB frente a 202 KB del verde. Lo descargó en una carpeta temporal y comparó sus bytes con los valores de `.env`, sin imprimirlos. Encontró la contraseña en 3 archivos de la traza y borró la copia descargada de inmediato.
 - **Acciones:**
-  1. Luis autorizó borrar el artefacto `15241299671` (`gh api -X DELETE …`). La ejecución 2 ya no tiene artefactos.
+  1. Luis autorizó borrar el artefacto `15241299671` (`gh api -X DELETE …`). La ejecución 2 ya no tiene artefactos. Comprobación con la API de GitHub: [`evidencias/artefacto-eliminado.txt`](evidencias/artefacto-eliminado.txt) (404 y `total_count` 0).
   2. `ci.yml` ahora ejecuta `npx playwright test --trace=off`. El artefacto de la ejecución 3 se revisó igual: no contiene la contraseña, el correo ni la llave.
 - **Pendiente de seguridad:** el artefacto estuvo publicado unos minutos (01:18 a 01:21 UTC del 28/11). Por precaución hay que **cambiar la contraseña de `pchifus.prueba2`** y actualizar el secreto `TEST_PASSWORD` (José, como propietario).
 
@@ -142,7 +142,7 @@ La primera versión (commit `d9563b5`) creaba un archivo `.env` con los cuatro s
 ## 12. Pendientes
 
 - [x] Sección 6: causa de la falla con las palabras de Luis (29/11).
-- [ ] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José). Al 29/11 sigue pendiente: `gh secret list` muestra `TEST_PASSWORD` sin cambios desde el 27/11 a las 07:15 UTC.
+- [ ] Cambiar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD` (José). **Sin confirmar.** El 30/11 `gh secret list` muestra `TEST_PASSWORD` actualizado a las 00:09 UTC, pero José no ha confirmado que la contraseña haya cambiado en Supabase.
 - [x] Revisión de José y merge del PR #23: José lo aprobó y lo fusionó el 28/11/2026 a las 23:31 UTC (merge `b97bf66`).
   - **Nota del equipo:** la actividad dice que el merge lo hace el estudiante después de la revisión. En este caso lo hizo José, el revisor y propietario del repositorio.
 - [ ] Subir la carpeta a Drive después del merge.

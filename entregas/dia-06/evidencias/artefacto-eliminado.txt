@@ -1,0 +1,15 @@
+# Día 6 · Comprobación de que el artefacto con la traza fue eliminado
+# Obtenido el 2026-11-30 00:20 UTC con gh api (sin credenciales en la salida)
+
+$ gh api repos/Antoniii28/mini-inventario/actions/artifacts/15241299671
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/artifacts#get-an-artifact","status":"404"}gh: Not Found (HTTP 404)
+
+$ gh api repos/Antoniii28/mini-inventario/actions/runs/46092373479/artifacts --jq .total_count   # ejecución roja
+0
+
+$ gh api repos/Antoniii28/mini-inventario/actions/runs/46092826256/artifacts --jq ".artifacts[] | .id, .name, .size_in_bytes"   # ejecución verde final (--trace=off)
+15241572960 reporte-playwright 203522 bytes
+
+$ git show origin/main:.github/workflows/ci.yml | grep -n "trace"
+38:      # --trace=off: las trazas graban las peticiones de red (incluida la
+48:        run: npx playwright test --trace=off
