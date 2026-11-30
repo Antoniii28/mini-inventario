@@ -8,6 +8,8 @@
 **Pull Request:** [#26](https://github.com/Antoniii28/mini-inventario/pull/26)
 **Fecha:** 29 de noviembre de 2026
 
+> ⚠️ **Estado de la prueba con skill: PENDIENTE DE EJECUCIÓN.** Solo está validada estáticamente. Se ejecutará cuando José confirme la rotación de la contraseña de `pchifus.prueba2` (ver §11).
+
 ---
 
 ## 1. Qué se entrega
@@ -328,7 +330,7 @@ test('Editar producto: cambio válido y rechazo de una cantidad negativa', async
 
 ## 11. Pendientes
 
-- [ ] José: rotar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD`.
+- [ ] José: rotar la contraseña de `pchifus.prueba2` y actualizar `TEST_PASSWORD`. **Sin confirmar.** El 30/11 `gh secret list` muestra `TEST_PASSWORD` actualizado a las 00:09 UTC, pero José no ha confirmado el cambio en Supabase.
 - [ ] Después: copiar `evidencias/con-skill.spec.mjs` a `tests/editar-producto.spec.mjs`, ejecutar `npx playwright test` y registrar el resultado (hallazgo 1).
 - [ ] Revisión de José y merge del PR.
 - [ ] Subir la carpeta a Drive.
